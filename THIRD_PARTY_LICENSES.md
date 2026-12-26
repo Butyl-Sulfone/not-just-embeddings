@@ -43,6 +43,7 @@ No third-party pretrained model weights or third-party benchmark datasets are re
 
 ## Core Software Dependencies
 
+- **Python 3.11+**: PSF License
 - **PyTorch** (`torch`): BSD-3-Clause
 - **Hugging Face Transformers, Datasets, Accelerate, Safetensors**: Apache License 2.0
 - **NumPy, SciPy, scikit-learn**: BSD-3-Clause

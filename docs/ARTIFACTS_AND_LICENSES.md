@@ -55,7 +55,10 @@ All checkpoints were used strictly for non-commercial academic evaluation consis
 
 ## 4. Core Software Stack
 
+- **Python 3.11+** (PSF License)
 - **PyTorch 2.8.0+cu128** (BSD-3-Clause)
-- **Hugging Face Transformers 4.57.6** & **Datasets** (Apache 2.0)
-- **NumPy** & **SciPy** & **scikit-learn** (BSD-3-Clause)
+- **Hugging Face Transformers 4.57.6**, **Datasets**, **Accelerate**, & **Safetensors** (Apache 2.0)
+- **NumPy**, **SciPy**, & **scikit-learn** (BSD-3-Clause)
 - **Matplotlib** (PSF-based)
+- **SentencePiece** (Apache 2.0)
+- **tiktoken** (MIT License)
