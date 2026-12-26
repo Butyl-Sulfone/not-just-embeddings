@@ -275,7 +275,7 @@ def build_focus_matrices(
     E_d_in: torch.Tensor,
     tied_b: bool,
     device: torch.device,
-    top_k: int = 32,
+    top_k: int = 16,
     temperature: float = 10.0,
 ) -> TransplantMatrices:
     """

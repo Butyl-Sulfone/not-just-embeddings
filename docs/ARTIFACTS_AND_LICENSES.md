@@ -22,7 +22,7 @@ All checkpoints were used strictly for non-commercial academic evaluation consis
 | Llama-3.1-8B-Instruct | `meta-llama/Llama-3.1-8B-Instruct` | 8B | Llama 3 Community License |
 | Llama-3.2-3B-Instruct | `meta-llama/Llama-3.2-3B-Instruct` | 3B | Llama 3 Community License |
 | Llama-3.2-1B-Instruct | `meta-llama/Llama-3.2-1B-Instruct` | 1B | Llama 3 Community License |
-| DeepSeek-R1-Distill-Llama-8B | `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` | 8B | MIT License |
+| DeepSeek-R1-Distill-Llama-8B | `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` | 8B | MIT License (Llama 3.1 derivative) |
 | OLMo-2-1124-7B-Instruct | `allenai/OLMo-2-1124-7B-Instruct` | 7B | Apache 2.0 |
 | Phi-4 | `microsoft/phi-4` | 14B | MIT License |
 | Phi-4-mini-instruct | `microsoft/Phi-4-mini-instruct` | 3.8B | MIT License |

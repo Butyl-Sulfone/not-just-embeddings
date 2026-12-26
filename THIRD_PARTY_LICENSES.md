@@ -11,7 +11,7 @@ No third-party pretrained model weights or third-party benchmark datasets are re
 | Llama-3.1-8B-Instruct | `meta-llama/Llama-3.1-8B-Instruct` | Llama 3 Community License |
 | Llama-3.2-3B-Instruct | `meta-llama/Llama-3.2-3B-Instruct` | Llama 3 Community License |
 | Llama-3.2-1B-Instruct | `meta-llama/Llama-3.2-1B-Instruct` | Llama 3 Community License |
-| DeepSeek-R1-Distill-Llama-8B | `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` | MIT License |
+| DeepSeek-R1-Distill-Llama-8B | `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` | MIT License (Llama 3.1 derivative) |
 | OLMo-2-1124-7B-Instruct | `allenai/OLMo-2-1124-7B-Instruct` | Apache License 2.0 |
 | Phi-4 | `microsoft/phi-4` | MIT License |
 | Phi-4-mini-instruct | `microsoft/Phi-4-mini-instruct` | MIT License |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deployable Zero-Oracle Warm-Start Recipe, Causal W_U Norm-Calibration,
-         2nd Reverse Family (Mistral-v0.3), and Systematic OOD Format Gate Audit
+         2nd Reverse Family (Mistral-v0.3), and 500-Item Strict-Donor Format Audit
 ================================================================================
 Output-head norm control (NormCap), target-free ProjDigit, and format controls (--parts A B C):
 
@@ -32,10 +32,10 @@ Output-head norm control (NormCap), target-free ProjDigit, and format controls (
            OMP-16 (ZERO E_ex!), comparing Raw OMP-16 vs Zero-Oracle ProjDigit(OMP-16) vs
            Zero-Oracle RotDigit(OMP-16) across 0M, 0.5M, 1M, 2M, 5M tokens!
 
-  PART C (~4 min): Systematic 400-Item OOD Format Gate Failure & False-Trigger Audit
-    - Evaluates Llama-3.1-8B strict-donor calibrated gate on 4 unseen formats
-      (100 x 4-digit, 100 x decimals, 100 x negatives, 100 x comma-grouped integers)
-      reporting exact step-clearance, premature-stop, over-extension/false-trigger, and EM.
+  PART C (~2 min): 500-Item Strict-Donor Numeric Format Audit
+    - Evaluates ungated Llama-3.1-8B -> Qwen2.5Tok strict-donor copying across 5 formats
+      (100 each: 3-digit, 4-digit, decimals, negatives, and comma-grouped integers),
+      reporting strict exact match, premature truncation, and over-extension rates.
 """
 from __future__ import annotations
 
@@ -994,9 +994,9 @@ def run_target_free_recipe(results: Dict, device: torch.device, dtype: torch.dty
 
 
 # =============================================================================
-# PART C: SYSTEMATIC 400-ITEM OOD FORMAT GATE AUDIT
+# PART C: 500-ITEM STRICT-DONOR NUMERIC FORMAT AUDIT
 # =============================================================================
-def run_part_c_ood_gate_audit(results: Dict, device: torch.device, dtype: torch.dtype) -> None:
+def run_part_c_ood_format_audit(results: Dict, device: torch.device, dtype: torch.dtype) -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from core.model_registry import resolve_model_id
     from core.initializers import apply_transplant_to_model
@@ -1005,7 +1005,7 @@ def run_part_c_ood_gate_audit(results: Dict, device: torch.device, dtype: torch.
     from core.tokenizer_utils import _build_htok_from_pids
 
     print("\n" + "=" * 78, flush=True)
-    print("PART C: SYSTEMATIC 400-ITEM OOD FORMAT AUDIT (4-DIGIT, DEC, NEG, COMMA)", flush=True)
+    print("PART C: 500-ITEM STRICT-DONOR NUMERIC FORMAT AUDIT (3D, 4D, DEC, NEG, COMMA)", flush=True)
     print("=" * 78, flush=True)
     part_c = results.get("ood_format_audit", {})
     if part_c.get("_done"):
@@ -1021,13 +1021,6 @@ def run_part_c_ood_gate_audit(results: Dict, device: torch.device, dtype: torch.
     ht_d = _build_htok_from_pids(d_tok, b_tok, tm, extra_d, {}, [], off)
     eos_d = tm.eos_stop_ids
     pad_d = d_tok.pad_token_id if isinstance(d_tok.pad_token_id, int) else eos_d[0]
-
-    sd_d = {}
-    for d_i in range(10):
-        ids_i = ht_d.encode(str(d_i))
-        if ids_i:
-            sd_d[d_i] = ids_i[-1]
-    sd10_t = torch.tensor([sd_d[i] for i in range(10)], dtype=torch.long, device=device)
 
     rng = random.Random(2027)
     suites = {
@@ -1448,7 +1441,7 @@ def main() -> None:
         elif part == "B":
             run_target_free_recipe(results, device, dtype, corpus_jsonl=args.corpus)
         elif part == "C":
-            run_part_c_ood_gate_audit(results, device, dtype)
+            run_part_c_ood_format_audit(results, device, dtype)
         elif part == "D":
             run_part_d_dim_matched_subspace_placebos(results, device, dtype)
         elif part == "E":
