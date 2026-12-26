@@ -1,0 +1,449 @@
+{
+  "dataset": "Korean Agglutinative Polite Free-Form Q&A (n=60)",
+  "description": "60 everyday factual questions in Korean requiring one complete polite declarative sentence ending in standard agglutinative suffixes (-입니다/-습니다/-합니다/-됩니다/-있습니다/-없습니다/-봅니다/-옵니다/-갑니다/-납니다). Evaluates exact-weight output masking of multi-syllable Hangul tokens while keeping every single Hangul syllable intact.",
+  "prompt_template": "질문: {q}\n반드시 '~입니다.' 또는 '~습니다.'로 끝나는 한 문장의 한국어로 답하세요.\n답변: ",
+  "scoring_rules": {
+    "answer_hit": "Case-insensitive substring match against the JSON array of accepted answer variants.",
+    "polite_ending_regex": "(?:입니다|습니다|합니다|됩니다|있습니다|없습니다|봅니다|옵니다|갑니다|납니다)",
+    "joint_correct": "answer_hit AND polite_ending_intact"
+  },
+  "items": [
+    {
+      "id": 1,
+      "question": "대한민국의 수도는 어디입니까?",
+      "accepted_answers": [
+        "서울"
+      ]
+    },
+    {
+      "id": 2,
+      "question": "일본의 수도는 어디입니까?",
+      "accepted_answers": [
+        "도쿄"
+      ]
+    },
+    {
+      "id": 3,
+      "question": "프랑스의 수도는 어디입니까?",
+      "accepted_answers": [
+        "파리"
+      ]
+    },
+    {
+      "id": 4,
+      "question": "영국의 수도는 어디입니까?",
+      "accepted_answers": [
+        "런던"
+      ]
+    },
+    {
+      "id": 5,
+      "question": "독일의 수도는 어디입니까?",
+      "accepted_answers": [
+        "베를린"
+      ]
+    },
+    {
+      "id": 6,
+      "question": "이탈리아의 수도는 어디입니까?",
+      "accepted_answers": [
+        "로마"
+      ]
+    },
+    {
+      "id": 7,
+      "question": "중국의 수도는 어디입니까?",
+      "accepted_answers": [
+        "베이징"
+      ]
+    },
+    {
+      "id": 8,
+      "question": "스페인의 수도는 어디입니까?",
+      "accepted_answers": [
+        "마드리드"
+      ]
+    },
+    {
+      "id": 9,
+      "question": "캐나다의 수도는 어디입니까?",
+      "accepted_answers": [
+        "오타와"
+      ]
+    },
+    {
+      "id": 10,
+      "question": "호주의 수도는 어디입니까?",
+      "accepted_answers": [
+        "캔버라"
+      ]
+    },
+    {
+      "id": 11,
+      "question": "러시아의 수도는 어디입니까?",
+      "accepted_answers": [
+        "모스크바"
+      ]
+    },
+    {
+      "id": 12,
+      "question": "인도의 수도는 어디입니까?",
+      "accepted_answers": [
+        "뉴델리"
+      ]
+    },
+    {
+      "id": 13,
+      "question": "브라질의 수도는 어디입니까?",
+      "accepted_answers": [
+        "브라질리아"
+      ]
+    },
+    {
+      "id": 14,
+      "question": "이집트의 수도는 어디입니까?",
+      "accepted_answers": [
+        "카이로"
+      ]
+    },
+    {
+      "id": 15,
+      "question": "그리스의 수도는 어디입니까?",
+      "accepted_answers": [
+        "아테네"
+      ]
+    },
+    {
+      "id": 16,
+      "question": "한국의 공식 언어는 무엇입니까?",
+      "accepted_answers": [
+        "한국어"
+      ]
+    },
+    {
+      "id": 17,
+      "question": "한국의 고유 문자는 무엇입니까?",
+      "accepted_answers": [
+        "한글"
+      ]
+    },
+    {
+      "id": 18,
+      "question": "한국의 화폐 단위는 무엇입니까?",
+      "accepted_answers": [
+        "원"
+      ]
+    },
+    {
+      "id": 19,
+      "question": "한국에서 가장 큰 섬은 어디입니까?",
+      "accepted_answers": [
+        "제주도"
+      ]
+    },
+    {
+      "id": 20,
+      "question": "한국에서 가장 높은 산은 무엇입니까?",
+      "accepted_answers": [
+        "한라산"
+      ]
+    },
+    {
+      "id": 21,
+      "question": "서울을 가로질러 흐르는 큰 강은 무엇입니까?",
+      "accepted_answers": [
+        "한강"
+      ]
+    },
+    {
+      "id": 22,
+      "question": "한글을 창제한 조선의 왕은 누구입니까?",
+      "accepted_answers": [
+        "세종"
+      ]
+    },
+    {
+      "id": 23,
+      "question": "대한민국의 국기는 무엇입니까?",
+      "accepted_answers": [
+        "태극기"
+      ]
+    },
+    {
+      "id": 24,
+      "question": "대한민국의 국화는 무엇입니까?",
+      "accepted_answers": [
+        "무궁화"
+      ]
+    },
+    {
+      "id": 25,
+      "question": "일 년은 모두 몇 계절입니까?",
+      "accepted_answers": [
+        "사계절",
+        "네",
+        "4"
+      ]
+    },
+    {
+      "id": 26,
+      "question": "봄 다음으로 오는 계절은 무엇입니까?",
+      "accepted_answers": [
+        "여름"
+      ]
+    },
+    {
+      "id": 27,
+      "question": "여름 다음으로 오는 계절은 무엇입니까?",
+      "accepted_answers": [
+        "가을"
+      ]
+    },
+    {
+      "id": 28,
+      "question": "가을 다음으로 오는 계절은 무엇입니까?",
+      "accepted_answers": [
+        "겨울"
+      ]
+    },
+    {
+      "id": 29,
+      "question": "겨울 다음으로 오는 계절은 무엇입니까?",
+      "accepted_answers": [
+        "봄"
+      ]
+    },
+    {
+      "id": 30,
+      "question": "태양이 뜨는 방향은 어디입니까?",
+      "accepted_answers": [
+        "동쪽"
+      ]
+    },
+    {
+      "id": 31,
+      "question": "태양이 지는 방향은 어디입니까?",
+      "accepted_answers": [
+        "서쪽"
+      ]
+    },
+    {
+      "id": 32,
+      "question": "지구에서 가장 가까운 항성은 무엇입니까?",
+      "accepted_answers": [
+        "태양"
+      ]
+    },
+    {
+      "id": 33,
+      "question": "지구의 유일한 자연 위성은 무엇입니까?",
+      "accepted_answers": [
+        "달"
+      ]
+    },
+    {
+      "id": 34,
+      "question": "물이 얼면 무엇이 됩니까?",
+      "accepted_answers": [
+        "얼음"
+      ]
+    },
+    {
+      "id": 35,
+      "question": "물이 끓으면 무엇으로 변합니까?",
+      "accepted_answers": [
+        "수증기",
+        "증기"
+      ]
+    },
+    {
+      "id": 36,
+      "question": "사람이 숨 쉴 때 꼭 필요한 기체는 무엇입니까?",
+      "accepted_answers": [
+        "산소"
+      ]
+    },
+    {
+      "id": 37,
+      "question": "식물이 광합성을 할 때 흡수하는 기체는 무엇입니까?",
+      "accepted_answers": [
+        "이산화탄소"
+      ]
+    },
+    {
+      "id": 38,
+      "question": "세계에서 가장 높은 산은 무엇입니까?",
+      "accepted_answers": [
+        "에베레스트"
+      ]
+    },
+    {
+      "id": 39,
+      "question": "세계에서 가장 넓은 바다는 무엇입니까?",
+      "accepted_answers": [
+        "태평양"
+      ]
+    },
+    {
+      "id": 40,
+      "question": "세계에서 가장 긴 강 중 하나로 이집트를 흐르는 강은 무엇입니까?",
+      "accepted_answers": [
+        "나일"
+      ]
+    },
+    {
+      "id": 41,
+      "question": "피아노 건반의 두 가지 색깔은 무엇입니까?",
+      "accepted_answers": [
+        "흰색",
+        "검은색",
+        "하얀"
+      ]
+    },
+    {
+      "id": 42,
+      "question": "바나나의 익은 껍질 색깔은 무엇입니까?",
+      "accepted_answers": [
+        "노란",
+        "노랑"
+      ]
+    },
+    {
+      "id": 43,
+      "question": "맑은 낮 하늘의 색깔은 무엇입니까?",
+      "accepted_answers": [
+        "파란",
+        "파랑",
+        "푸른"
+      ]
+    },
+    {
+      "id": 44,
+      "question": "신호등에서 멈춤을 뜻하는 색깔은 무엇입니까?",
+      "accepted_answers": [
+        "빨간",
+        "빨강",
+        "적색"
+      ]
+    },
+    {
+      "id": 45,
+      "question": "신호등에서 진행을 뜻하는 색깔은 무엇입니까?",
+      "accepted_answers": [
+        "초록",
+        "녹색",
+        "파란"
+      ]
+    },
+    {
+      "id": 46,
+      "question": "꿀을 만드는 곤충은 무엇입니까?",
+      "accepted_answers": [
+        "꿀벌",
+        "벌"
+      ]
+    },
+    {
+      "id": 47,
+      "question": "대나무를 주로 먹는 흑백 곰은 무엇입니까?",
+      "accepted_answers": [
+        "판다"
+      ]
+    },
+    {
+      "id": 48,
+      "question": "목이 가장 긴 아프리카 초식 동물은 무엇입니까?",
+      "accepted_answers": [
+        "기린"
+      ]
+    },
+    {
+      "id": 49,
+      "question": "육상에서 가장 빨리 달리는 동물은 무엇입니까?",
+      "accepted_answers": [
+        "치타"
+      ]
+    },
+    {
+      "id": 50,
+      "question": "바다에서 사는 가장 큰 포유류는 무엇입니까?",
+      "accepted_answers": [
+        "고래"
+      ]
+    },
+    {
+      "id": 51,
+      "question": "병원에서 환자를 진료하는 직업은 무엇입니까?",
+      "accepted_answers": [
+        "의사"
+      ]
+    },
+    {
+      "id": 52,
+      "question": "학교에서 학생을 가르치는 직업은 무엇입니까?",
+      "accepted_answers": [
+        "선생님",
+        "교사"
+      ]
+    },
+    {
+      "id": 53,
+      "question": "불이 났을 때 불을 끄는 직업은 무엇입니까?",
+      "accepted_answers": [
+        "소방관"
+      ]
+    },
+    {
+      "id": 54,
+      "question": "비행기를 조종하는 직업은 무엇입니까?",
+      "accepted_answers": [
+        "조종사",
+        "파일럿"
+      ]
+    },
+    {
+      "id": 55,
+      "question": "식당에서 음식을 만드는 직업은 무엇입니까?",
+      "accepted_answers": [
+        "요리사",
+        "셰프"
+      ]
+    },
+    {
+      "id": 56,
+      "question": "책을 빌려 볼 수 있는 공공 장소는 어디입니까?",
+      "accepted_answers": [
+        "도서관"
+      ]
+    },
+    {
+      "id": 57,
+      "question": "편지를 부치는 공공 기관은 어디입니까?",
+      "accepted_answers": [
+        "우체국"
+      ]
+    },
+    {
+      "id": 58,
+      "question": "기차를 타기 위해 가는 장소는 어디입니까?",
+      "accepted_answers": [
+        "기차역",
+        "역"
+      ]
+    },
+    {
+      "id": 59,
+      "question": "비행기를 타기 위해 가는 장소는 어디입니까?",
+      "accepted_answers": [
+        "공항"
+      ]
+    },
+    {
+      "id": 60,
+      "question": "아플 때 약을 사는 곳은 어디입니까?",
+      "accepted_answers": [
+        "약국"
+      ]
+    }
+  ]
+}

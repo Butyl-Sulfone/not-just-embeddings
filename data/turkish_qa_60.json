@@ -1,0 +1,498 @@
+{
+  "dataset": "Turkish Agglutinative Morphology & Factual Free-Form Q&A (n=60)",
+  "description": "40 everyday factual questions in Turkish plus 20 explicit agglutinative inflection questions (plural -lar/-ler, locative -da/-de/-ta/-te, ablative -dan/-den, possessive, and present continuous) requiring standard Turkish diacritics (ğ/ı/İ/ş/ö/ü/ç).",
+  "prompt_template": "Soru: {q}\nSadece kısa ve doğru Türkçe cevabı yazın.\nCevap: ",
+  "scoring_rules": {
+    "answer_hit": "Lowercase substring match against the JSON array of accepted Turkish answer forms (diacritic-sensitive).",
+    "inflection_subset": "Items 41-60 (n=20) specifically test agglutinative plural, case, possessive, and tense suffixes.",
+    "midword_truncation": "True if target word (>=4 chars) is missing and output emits a strict >=2-char prefix terminated early."
+  },
+  "items": [
+    {
+      "id": 1,
+      "subset": "factual_40",
+      "question": "Türkiye'nin başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "ankara"
+      ]
+    },
+    {
+      "id": 2,
+      "subset": "factual_40",
+      "question": "Türkiye'nin en kalabalık şehri hangisidir?",
+      "accepted_answers": [
+        "istanbul"
+      ]
+    },
+    {
+      "id": 3,
+      "subset": "factual_40",
+      "question": "Türkiye'nin resmi dili nedir?",
+      "accepted_answers": [
+        "türkçe"
+      ]
+    },
+    {
+      "id": 4,
+      "subset": "factual_40",
+      "question": "Türkiye'nin para birimi nedir?",
+      "accepted_answers": [
+        "lira",
+        "türk lirası"
+      ]
+    },
+    {
+      "id": 5,
+      "subset": "factual_40",
+      "question": "Fransa'nın başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "paris"
+      ]
+    },
+    {
+      "id": 6,
+      "subset": "factual_40",
+      "question": "Almanya'nın başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "berlin"
+      ]
+    },
+    {
+      "id": 7,
+      "subset": "factual_40",
+      "question": "Japonya'nın başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "tokyo"
+      ]
+    },
+    {
+      "id": 8,
+      "subset": "factual_40",
+      "question": "İtalya'nın başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "roma"
+      ]
+    },
+    {
+      "id": 9,
+      "subset": "factual_40",
+      "question": "İngiltere'nin başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "londra"
+      ]
+    },
+    {
+      "id": 10,
+      "subset": "factual_40",
+      "question": "İspanya'nın başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "madrid"
+      ]
+    },
+    {
+      "id": 11,
+      "subset": "factual_40",
+      "question": "Mısır'ın başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "kahire"
+      ]
+    },
+    {
+      "id": 12,
+      "subset": "factual_40",
+      "question": "Yunanistan'ın başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "atina"
+      ]
+    },
+    {
+      "id": 13,
+      "subset": "factual_40",
+      "question": "Rusya'nın başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "moskova"
+      ]
+    },
+    {
+      "id": 14,
+      "subset": "factual_40",
+      "question": "Çin'in başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "pekin"
+      ]
+    },
+    {
+      "id": 15,
+      "subset": "factual_40",
+      "question": "Güney Kore'nin başkenti hangi şehirdir?",
+      "accepted_answers": [
+        "seul"
+      ]
+    },
+    {
+      "id": 16,
+      "subset": "factual_40",
+      "question": "Güneş hangi yönden doğar?",
+      "accepted_answers": [
+        "doğu"
+      ]
+    },
+    {
+      "id": 17,
+      "subset": "factual_40",
+      "question": "Güneş hangi yönden batar?",
+      "accepted_answers": [
+        "batı"
+      ]
+    },
+    {
+      "id": 18,
+      "subset": "factual_40",
+      "question": "Kış mevsiminden sonra hangi mevsim gelir?",
+      "accepted_answers": [
+        "ilkbahar",
+        "bahar"
+      ]
+    },
+    {
+      "id": 19,
+      "subset": "factual_40",
+      "question": "İlkbahar mevsiminden sonra hangi mevsim gelir?",
+      "accepted_answers": [
+        "yaz"
+      ]
+    },
+    {
+      "id": 20,
+      "subset": "factual_40",
+      "question": "Yaz mevsiminden sonra hangi mevsim gelir?",
+      "accepted_answers": [
+        "sonbahar",
+        "güz"
+      ]
+    },
+    {
+      "id": 21,
+      "subset": "factual_40",
+      "question": "Sonbahar mevsiminden sonra hangi mevsim gelir?",
+      "accepted_answers": [
+        "kış"
+      ]
+    },
+    {
+      "id": 22,
+      "subset": "factual_40",
+      "question": "Su donduğunda neye dönüşür?",
+      "accepted_answers": [
+        "buz"
+      ]
+    },
+    {
+      "id": 23,
+      "subset": "factual_40",
+      "question": "Su kaynadığında neye dönüşür?",
+      "accepted_answers": [
+        "buhar"
+      ]
+    },
+    {
+      "id": 24,
+      "subset": "factual_40",
+      "question": "İnsanların nefes almak için ihtiyaç duyduğu gaz nedir?",
+      "accepted_answers": [
+        "oksijen"
+      ]
+    },
+    {
+      "id": 25,
+      "subset": "factual_40",
+      "question": "Bal üreten böceğin adı nedir?",
+      "accepted_answers": [
+        "arı"
+      ]
+    },
+    {
+      "id": 26,
+      "subset": "factual_40",
+      "question": "Dünyanın en yüksek dağı hangisidir?",
+      "accepted_answers": [
+        "everest"
+      ]
+    },
+    {
+      "id": 27,
+      "subset": "factual_40",
+      "question": "Türkiye'nin en yüksek dağı hangisidir?",
+      "accepted_answers": [
+        "ağrı"
+      ]
+    },
+    {
+      "id": 28,
+      "subset": "factual_40",
+      "question": "Türkiye'nin en büyük gölü hangisidir?",
+      "accepted_answers": [
+        "van"
+      ]
+    },
+    {
+      "id": 29,
+      "subset": "factual_40",
+      "question": "Dünyanın en büyük okyanusu hangisidir?",
+      "accepted_answers": [
+        "pasifik",
+        "büyük okyanus"
+      ]
+    },
+    {
+      "id": 30,
+      "subset": "factual_40",
+      "question": "Hastanede hastaları tedavi eden meslek nedir?",
+      "accepted_answers": [
+        "doktor",
+        "hekim"
+      ]
+    },
+    {
+      "id": 31,
+      "subset": "factual_40",
+      "question": "Okulda öğrencilere ders anlatan meslek nedir?",
+      "accepted_answers": [
+        "öğretmen"
+      ]
+    },
+    {
+      "id": 32,
+      "subset": "factual_40",
+      "question": "Yangın söndüren meslek nedir?",
+      "accepted_answers": [
+        "itfaiyeci"
+      ]
+    },
+    {
+      "id": 33,
+      "subset": "factual_40",
+      "question": "Uçak kullanan meslek nedir?",
+      "accepted_answers": [
+        "pilot"
+      ]
+    },
+    {
+      "id": 34,
+      "subset": "factual_40",
+      "question": "Kitap ödünç alınan yerin adı nedir?",
+      "accepted_answers": [
+        "kütüphane"
+      ]
+    },
+    {
+      "id": 35,
+      "subset": "factual_40",
+      "question": "İlaç satın alınan yerin adı nedir?",
+      "accepted_answers": [
+        "eczane"
+      ]
+    },
+    {
+      "id": 36,
+      "subset": "factual_40",
+      "question": "Uçakların inip kalktığı yerin adı nedir?",
+      "accepted_answers": [
+        "havalimanı",
+        "havaalanı"
+      ]
+    },
+    {
+      "id": 37,
+      "subset": "factual_40",
+      "question": "Gökkuşağındaki sıcak renklerden biri ve dur işareti rengi nedir?",
+      "accepted_answers": [
+        "kırmızı"
+      ]
+    },
+    {
+      "id": 38,
+      "subset": "factual_40",
+      "question": "Olgunlaşmış muzun kabuğu hangi renktedir?",
+      "accepted_answers": [
+        "sarı"
+      ]
+    },
+    {
+      "id": 39,
+      "subset": "factual_40",
+      "question": "Açık bir günde gökyüzü hangi renktedir?",
+      "accepted_answers": [
+        "mavi"
+      ]
+    },
+    {
+      "id": 40,
+      "subset": "factual_40",
+      "question": "Çimenlerin rengi nedir?",
+      "accepted_answers": [
+        "yeşil"
+      ]
+    },
+    {
+      "id": 41,
+      "subset": "inflection_20",
+      "question": "'kitap' kelimesinin çoğul hali nedir?",
+      "accepted_answers": [
+        "kitaplar"
+      ]
+    },
+    {
+      "id": 42,
+      "subset": "inflection_20",
+      "question": "'ev' kelimesinin çoğul hali nedir?",
+      "accepted_answers": [
+        "evler"
+      ]
+    },
+    {
+      "id": 43,
+      "subset": "inflection_20",
+      "question": "'okul' kelimesinin bulunma hali (-da/-de) nedir?",
+      "accepted_answers": [
+        "okulda"
+      ]
+    },
+    {
+      "id": 44,
+      "subset": "inflection_20",
+      "question": "'ev' kelimesinin ayrılma hali (-dan/-den) nedir?",
+      "accepted_answers": [
+        "evden"
+      ]
+    },
+    {
+      "id": 45,
+      "subset": "inflection_20",
+      "question": "'masa' kelimesinin çoğul ve bulunma hali (masalar + da) nedir?",
+      "accepted_answers": [
+        "masalarda"
+      ]
+    },
+    {
+      "id": 46,
+      "subset": "inflection_20",
+      "question": "'araba' kelimesinin çoğul hali nedir?",
+      "accepted_answers": [
+        "arabalar"
+      ]
+    },
+    {
+      "id": 47,
+      "subset": "inflection_20",
+      "question": "'öğrenci' kelimesinin çoğul hali nedir?",
+      "accepted_answers": [
+        "öğrenciler"
+      ]
+    },
+    {
+      "id": 48,
+      "subset": "inflection_20",
+      "question": "'şehir' kelimesinin çoğul hali nedir?",
+      "accepted_answers": [
+        "şehirler"
+      ]
+    },
+    {
+      "id": 49,
+      "subset": "inflection_20",
+      "question": "'ağaç' kelimesinin çoğul hali nedir?",
+      "accepted_answers": [
+        "ağaçlar"
+      ]
+    },
+    {
+      "id": 50,
+      "subset": "inflection_20",
+      "question": "'çocuk' kelimesinin çoğul hali nedir?",
+      "accepted_answers": [
+        "çocuklar"
+      ]
+    },
+    {
+      "id": 51,
+      "subset": "inflection_20",
+      "question": "'kapı' kelimesinin çoğul hali nedir?",
+      "accepted_answers": [
+        "kapılar"
+      ]
+    },
+    {
+      "id": 52,
+      "subset": "inflection_20",
+      "question": "'pencere' kelimesinin çoğul hali nedir?",
+      "accepted_answers": [
+        "pencereler"
+      ]
+    },
+    {
+      "id": 53,
+      "subset": "inflection_20",
+      "question": "'bahçe' kelimesinin bulunma hali nedir?",
+      "accepted_answers": [
+        "bahçede"
+      ]
+    },
+    {
+      "id": 54,
+      "subset": "inflection_20",
+      "question": "'sokak' kelimesinin bulunma hali nedir?",
+      "accepted_answers": [
+        "sokakta"
+      ]
+    },
+    {
+      "id": 55,
+      "subset": "inflection_20",
+      "question": "'deniz' kelimesinin ayrılma hali nedir?",
+      "accepted_answers": [
+        "denizden"
+      ]
+    },
+    {
+      "id": 56,
+      "subset": "inflection_20",
+      "question": "'orman' kelimesinin bulunma hali nedir?",
+      "accepted_answers": [
+        "ormanda"
+      ]
+    },
+    {
+      "id": 57,
+      "subset": "inflection_20",
+      "question": "'kitap' kelimesinin birinci tekil iyelik hali (benim ...) nedir?",
+      "accepted_answers": [
+        "kitabım"
+      ]
+    },
+    {
+      "id": 58,
+      "subset": "inflection_20",
+      "question": "'ev' kelimesinin birinci çoğul iyelik hali (bizim ...) nedir?",
+      "accepted_answers": [
+        "evimiz"
+      ]
+    },
+    {
+      "id": 59,
+      "subset": "inflection_20",
+      "question": "'çalışmak' fiilinin şimdiki zaman üçüncü tekil hali (o ...) nedir?",
+      "accepted_answers": [
+        "çalışıyor"
+      ]
+    },
+    {
+      "id": 60,
+      "subset": "inflection_20",
+      "question": "'yazmak' fiilinin şimdiki zaman birinci tekil hali (ben ...) nedir?",
+      "accepted_answers": [
+        "yazıyorum"
+      ]
+    }
+  ]
+}

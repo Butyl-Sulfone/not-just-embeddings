@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    name: CPU Smoke Test & Integrity Checks (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [ "3.11", "3.12" ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install lightweight CPU CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "numpy>=1.26.0,<3.0.0" "matplotlib>=3.9.0,<4.0.0" pyyaml
+
+      - name: Run CPU smoke test (syntax, AST imports, JSON ledgers, math invariants, Figures 1-6)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python tests/smoke_test.py
+
+      - name: Validate CITATION.cff and repository hygiene
+        run: |
+          python -c '
+          import pathlib, yaml
+          cff = yaml.safe_load(pathlib.Path("CITATION.cff").read_text(encoding="utf-8"))
+          assert cff["cff-version"] == "1.2.0"
+          assert cff["title"].startswith("Not Just Embeddings")
+          assert cff["license"] == "MIT"
+          assert not list(pathlib.Path(".").rglob("__pycache__")), "Unexpected __pycache__ committed"
+          assert not list(pathlib.Path(".").rglob("*.pyc")), "Unexpected .pyc committed"
+          print("[PASS] CITATION.cff schema and repository hygiene verified.")
+          '
