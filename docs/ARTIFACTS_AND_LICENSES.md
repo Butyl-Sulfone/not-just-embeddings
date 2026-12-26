@@ -11,7 +11,7 @@ This document summarizes every pretrained checkpoint, external dataset, software
 | Turkish Morphology & Factual Q&A Probe | `data/turkish_qa_60.json` | 40 factual + 20 inflected items (Turkish) | MIT License | Diagnostic probe for diacritic & agglutinative suffix stopping |
 | Aggregated Result Ledgers | `results/*.json` | 17 aggregated metric JSON files | MIT License | Reproducing Tables 1–14 and Figures 1–6 |
 
-Both newly created Q&A probes were drafted by the authors with LLM assistance and manually verified item-by-item for factual unambiguity, zero personally identifying information (PII), and zero offensive content. No human subjects or paid crowdworkers participated.
+Both newly created Q&A probes were drafted by the authors with LLM assistance and manually verified item-by-item for factual unambiguity, zero personally identifying information (PII), and zero offensive content. No human subjects or paid crowdworkers participated. For existing public benchmarks and corpora listed below, we conduct no new web scraping or personal-data collection, rely on upstream curation and PII/safety filtering (e.g., FineWeb-Edu and established academic splits), and redistribute zero third-party text.
 
 ## 2. Pretrained Open-Weight Checkpoints & Hypernetworks
 
@@ -31,9 +31,9 @@ All checkpoints were used strictly for non-commercial academic evaluation consis
 | Qwen3-8B | `Qwen/Qwen3-8B` | 8B | Apache 2.0 |
 | Mistral-7B-Instruct-v0.3 | `mistralai/Mistral-7B-Instruct-v0.3` | 7B | Apache 2.0 |
 | Mistral-Nemo-Instruct-2407 | `mistralai/Mistral-Nemo-Instruct-2407` | 12B | Apache 2.0 |
-| DeepSeek-Coder Tokenizer | `deepseek-ai/deepseek-coder-6.7b-instruct` (and `1.3b-instruct`, shared vocab) | Tokenizer only | DeepSeek Model / MIT |
-| ZeTT Llama-3 Hypernetwork | `benjamin/zett-hypernetwork-Meta-Llama-3-8B-experimental` | ~400M | MIT / Research |
-| ZeTT Mistral Hypernetwork | `benjamin/zett-hypernetwork-multilingual-Mistral-7B-v0.1` | ~400M | MIT / Research |
+| DeepSeek-Coder Tokenizer | `deepseek-ai/deepseek-coder-6.7b-instruct` (and `1.3b-instruct`, shared vocab) | Tokenizer only | DeepSeek Model License (code MIT) |
+| ZeTT Llama-3 Hypernetwork | `benjamin/zett-hypernetwork-Meta-Llama-3-8B-experimental` | ~1B | Llama 3 Community License (upstream base) |
+| ZeTT Mistral Hypernetwork | `benjamin/zett-hypernetwork-multilingual-Mistral-7B-v0.1` | ~0.7B | Apache 2.0 (upstream base) |
 
 ## 3. Public Evaluation Benchmarks & Training Corpora
 
@@ -44,13 +44,14 @@ All checkpoints were used strictly for non-commercial academic evaluation consis
 | MATH-500 | `HuggingFaceH4/MATH-500` (`test[0:200]`) | MIT License |
 | HumanEval | `openai/openai_humaneval` (`test`, 164 items) | MIT License |
 | MBPP (Sanitized) | `google-research-datasets/mbpp` (`train` cal., `test` 257 items) | CC BY 4.0 |
-| MGSM (zh, th) | `juletxara/mgsm` (`test`, 250 items each) | CC BY 4.0 |
+| MGSM (zh, th) | `juletxara/mgsm` (`test`, 250 items each) | CC BY 4.0 (upstream) / CC BY-SA 4.0 (HF) |
 | TyDiQA-GoldP | `google-research-datasets/tydiqa` (`train` cal., `validation` 250/lang) | Apache 2.0 |
 | HotpotQA | `hotpotqa/hotpot_qa` (`distractor` validation, 150 & 500 slices) | CC BY-SA 4.0 |
 | FineWeb-Edu | `HuggingFaceFW/fineweb-edu` (decontaminated prose streams) | ODC-By 1.0 |
 | MetaMathQA | `meta-math/MetaMathQA` (`train`, decontaminated) | MIT License |
-| Arabic Wikipedia Prose | `google-research-datasets/tydiqa` (`secondary_task`, disjoint `train` `context` Wikipedia passages) | Apache 2.0 |
+| Arabic Wikipedia Prose | `google-research-datasets/tydiqa` (`secondary_task`, disjoint `train` `context` Wikipedia passages) | Apache 2.0 (TyDiQA) / CC BY-SA 4.0 (Wikipedia) |
 | ARC-Challenge | `allenai/ai2_arc` (calibration slice only) | CC BY-SA 4.0 |
+| Python Standard Library Snippets | Python stdlib source modules (`dataclasses`, `pathlib`, etc.; calibration slice only) | PSF License |
 
 ## 4. Core Software Stack
 

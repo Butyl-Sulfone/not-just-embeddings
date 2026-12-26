@@ -33,7 +33,7 @@ All GPU experiments were executed on a single NVIDIA RTX PRO 6000 (96 GB VRAM) G
 | Hugging Face Transformers | `4.57.6` |
 | Numerical & ML Libraries | `numpy >= 1.26`, `scipy >= 1.13`, `scikit-learn >= 1.5`, `datasets >= 2.19`, `matplotlib >= 3.9` |
 | Precision & Decoding | Model weights in `bfloat16`; gate scoring & logit bias in `float32`; deterministic greedy decoding (`do_sample=False`, lowest-ID tie-breaking) |
-| Seeds & Statistics | Calibration/bootstrap seed `42`; 10,000-draw paired bootstrap 95% CIs; exact two-sided McNemar tests; Holm–Bonferroni family-wise correction (`n=37` core contrasts) |
+| Seeds & Statistics | Seeds `2027`–`2029` (3-seed rotations, CPT replications, paired bootstraps; held-out `2028` for Table 13C controls), `42` (tie-breaking, synthetic probes, hierarchical bootstraps), `123` (PCA subsampling); 10,000-draw paired bootstrap 95% CIs; exact two-sided McNemar tests; Holm–Bonferroni correction (`n=37` core contrasts) |
 
 See [docs/ARTIFACTS_AND_LICENSES.md](docs/ARTIFACTS_AND_LICENSES.md) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for the complete license, model size, and intended-use ledger across all 12 open-weight checkpoints, benchmarks, and released artifacts.
 

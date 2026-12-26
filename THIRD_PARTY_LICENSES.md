@@ -20,9 +20,9 @@ No third-party pretrained model weights or third-party benchmark datasets are re
 | Qwen3-8B | `Qwen/Qwen3-8B` | Apache License 2.0 |
 | Mistral-7B-Instruct-v0.3 | `mistralai/Mistral-7B-Instruct-v0.3` | Apache License 2.0 |
 | Mistral-Nemo-Instruct-2407 | `mistralai/Mistral-Nemo-Instruct-2407` | Apache License 2.0 |
-| DeepSeek-Coder Tokenizer | `deepseek-ai/deepseek-coder-6.7b-instruct` / `1.3b-instruct` | DeepSeek Model / MIT |
-| ZeTT Llama-3 Hypernetwork | `benjamin/zett-hypernetwork-Meta-Llama-3-8B-experimental` | MIT / Research |
-| ZeTT Mistral Hypernetwork | `benjamin/zett-hypernetwork-multilingual-Mistral-7B-v0.1` | MIT / Research |
+| DeepSeek-Coder Tokenizer | `deepseek-ai/deepseek-coder-6.7b-instruct` / `1.3b-instruct` | DeepSeek Model License (code MIT) |
+| ZeTT Llama-3 Hypernetwork | `benjamin/zett-hypernetwork-Meta-Llama-3-8B-experimental` | Llama 3 Community License (upstream base) |
+| ZeTT Mistral Hypernetwork | `benjamin/zett-hypernetwork-multilingual-Mistral-7B-v0.1` | Apache License 2.0 (upstream base) |
 
 ## Public Benchmarks & Corpora
 
@@ -33,12 +33,13 @@ No third-party pretrained model weights or third-party benchmark datasets are re
 | MATH-500 | `HuggingFaceH4/MATH-500` | MIT License |
 | HumanEval | `openai/openai_humaneval` | MIT License |
 | MBPP (Sanitized) | `google-research-datasets/mbpp` | CC BY 4.0 |
-| MGSM (zh, th) | `juletxara/mgsm` | CC BY 4.0 |
-| TyDiQA-GoldP (incl. disjoint Arabic Wikipedia `train` contexts) | `google-research-datasets/tydiqa` | Apache License 2.0 |
+| MGSM (zh, th) | `juletxara/mgsm` | CC BY 4.0 (upstream) / CC BY-SA 4.0 (HF) |
+| TyDiQA-GoldP (incl. disjoint Arabic Wikipedia `train` contexts) | `google-research-datasets/tydiqa` | Apache License 2.0 (TyDiQA) / CC BY-SA 4.0 (Wikipedia) |
 | HotpotQA | `hotpotqa/hotpot_qa` | CC BY-SA 4.0 |
 | FineWeb-Edu | `HuggingFaceFW/fineweb-edu` | ODC-By 1.0 |
 | MetaMathQA | `meta-math/MetaMathQA` | MIT License |
 | ARC-Challenge | `allenai/ai2_arc` | CC BY-SA 4.0 |
+| Python Standard Library Snippets | Python stdlib source modules (calibration slice) | PSF License |
 
 ## Core Software Dependencies
 
