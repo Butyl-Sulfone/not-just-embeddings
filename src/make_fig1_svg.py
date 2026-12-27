@@ -380,9 +380,9 @@ def build_fig1_svg(out_dir: Path = DEFAULT_OUT_DIR, svg_only: bool = False) -> N
   <rect x="485" y="336" width="117" height="129" rx="2.5" fill="#FFFFFF" stroke="{C_TEAL}" stroke-width="1.15"/>
   <text x="543.5" y="356" text-anchor="middle" class="serif" font-size="12.6" font-weight="700" fill="{C_TEAL}">3. Feed Back</text>
   <line x1="495" y1="364" x2="592" y2="364" stroke="{C_GRID}" stroke-width="0.75"/>
-  <text x="543.5" y="398" text-anchor="middle" class="serif" font-size="11.6" fill="{C_SUB}">1-digit: ~0% new</text>
+  <text x="543.5" y="398" text-anchor="middle" class="serif" font-size="11.6" fill="{C_SUB}">1-digit: 0% items</text>
   <rect x="491" y="418" width="105" height="26" rx="1.8" fill="{C_SKY}" stroke="{C_BLUE}" stroke-width="0.85"/>
-  <text x="543.5" y="435" text-anchor="middle" class="serif" font-size="11.4" font-weight="700" fill="{C_NAVY}">3-digit: 68% new</text>
+  <text x="543.5" y="435" text-anchor="middle" class="serif" font-size="11.4" font-weight="700" fill="{C_NAVY}">3-digit: 68% items</text>
 
   <line x1="602" y1="401" x2="616" y2="401" stroke="{C_TEAL}" stroke-width="1.25" marker-end="url(#arr-teal)"/>
 
@@ -403,7 +403,8 @@ def build_fig1_svg(out_dir: Path = DEFAULT_OUT_DIR, svg_only: bool = False) -> N
     <circle cx="76" cy="35" r="2.3" fill="{C_TEAL_M}" stroke="{C_FRAME}" stroke-width="0.6"/>
     <text x="92" y="48" text-anchor="end" class="serif" font-size="10.4" font-weight="700" fill="{C_TEAL}">piece</text>
   </g>
-  <text x="685" y="451" text-anchor="middle" class="serif" font-size="10.8" font-weight="700" fill="{C_NAVY}">Numbers hurt · <tspan fill="{C_TEAL}">Words safe</tspan></text>
+  <text x="685" y="445" text-anchor="middle" class="serif" font-size="10.0" font-weight="700" fill="{C_NAVY}">Numbers / strong: harm</text>
+  <text x="685" y="458" text-anchor="middle" class="serif" font-size="10.0" font-weight="700" fill="{C_TEAL}">Weak words: fallback</text>
 
   <line x1="751" y1="401" x2="765" y2="401" stroke="{C_TEAL}" stroke-width="1.25" marker-end="url(#arr-teal)"/>
 

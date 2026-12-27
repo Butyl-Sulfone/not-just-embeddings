@@ -24,7 +24,7 @@ python3 src/make_figures.py --output-dir figures
 
 ## Compute & Software Environment (Reproducibility Specification)
 
-All GPU experiments were executed on a single NVIDIA RTX PRO 6000 (96 GB VRAM) GPU totaling roughly 121 GPU-hours.
+All GPU experiments were executed on a single NVIDIA RTX PRO 6000 (96 GB VRAM) GPU totaling roughly 123 GPU-hours.
 
 | Component | Version / Specification |
 |---|---|
@@ -67,7 +67,8 @@ See [docs/ARTIFACTS_AND_LICENSES.md](docs/ARTIFACTS_AND_LICENSES.md) and [THIRD_
 | `src/python_mediation_arabic_cpt_and_mistral_zett.py` | Python HumanEval $U_{\mathrm{const}}$ mediation, Finnish retention, Arabic Wikipedia prose CPT, Mistral-7B ZeTT (Fig. 3b, Fig. 4a, Tables 10C, 11, 13B, 14C) |
 | `src/frequency_controlled_exposure.py` | Native-tokenizer 2M prose control (`Nat.-Ctrl`) & 12.7x synthetic inventory exposure control (Table 13B–C) |
 | `src/higher_embed_lr_ablation.py` | Higher $E_{\mathrm{in}}$ learning-rate ablation (`5x`, `10x`, 2-stage warmup, `ProjDigit` + `10x` LR; Table 2, Section 7.2, Table 13C) |
-| `src/cosine_phase_transition.py` | Matched-regime 5-level cosine phase transition (Llama-3.1 numbers vs. words) & OLMo-2 `k=10` random control (Fig. 3c, Table 10C–D) |
+| `src/cosine_phase_transition.py` | Strictly matched 7-level cosine sign reversal (`0.071`–`0.95` + raw) (Llama-3.1 numbers vs. words) & OLMo-2 `k=10` random control (Fig. 3c, Table 10C–D) |
+| `src/fp32_master_cpt_and_hygiene.py` | FP32 master-weight CPT precision control, zero-test-list full GSM8K (`n=1,319`), and MBPP-257 termination taxonomy (Section 7.2, Tables 3C, 13C, App. B.1 & D.5) |
 | `src/make_figures.py` & `src/make_fig1_svg.py` | Vector figure generators reproducing Figures 1–6 from `results/` |
 | `tests/smoke_test.py` | Fast CPU-only integrity, operator, and figure-generation smoke test |
 

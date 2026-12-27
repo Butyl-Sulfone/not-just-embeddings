@@ -266,11 +266,11 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     ax_b.set_yticks([0, 25, 50, 75, 100])
     ax_b.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.22), ncol=4, fontsize=5.75, handlelength=0.8, handletextpad=0.20, columnspacing=0.38)
     pos_b = ax_b.get_position()
-    fig.text(pos_b.x0 + pos_b.width * 0.50, 0.050, "(b) Double Dissociation (6 Domains)", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
+    fig.text(pos_b.x0 + pos_b.width * 0.50, 0.050, "(b) Double Dissociation (6 Settings)", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
 
     ax_c = fig.add_subplot(gs[0, 2])
     _frame_axis(ax_c, "y")
-    cos_keys = ["raw", "0.40", "0.70", "0.85", "0.95"]
+    cos_keys = ["0.071", "0.14", "0.25", "0.40", "0.70", "0.85", "0.95"]
     num_lv, wrd_lv = phase["llama31_numbers_fb"]["levels"], phase["llama31_words_fb"]["levels"]
     x_num = [num_lv[k]["blend_audit"]["mean_actual_cos"] for k in cos_keys]
     y_num = [num_lv[k]["conditions"]["remove_U_const"]["diff_vs_nat_pp"] for k in cos_keys]
@@ -281,28 +281,31 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     sd_wrd = [wrd_lv[k]["conditions"]["remove_U_const"]["std_acc_pct"] for k in cos_keys]
     r_wrd = [wrd_lv[k]["conditions"]["remove_U_rand_k"]["diff_vs_nat_pp"] for k in cos_keys]
 
-    ax_c.axhspan(-28, 0, color="#EEF3F6", alpha=0.85, zorder=0)
+    ax_c.axhspan(-34, 0, color="#EEF3F6", alpha=0.85, zorder=0)
+    ax_c.axvspan(0.05, 0.27, color="#F3EAE4", alpha=0.38, zorder=0)
     ax_c.axhline(0, color="#5C6F82", lw=0.85, ls="--", zorder=1)
-    ax_c.plot(x_num, r_num, color="#9AAAB8", lw=0.95, ls=":", marker=".", ms=2.6, label=r"Rand($k$)", zorder=2)
-    ax_c.plot(x_wrd, r_wrd, color="#9AAAB8", lw=0.95, ls=":", marker=".", ms=2.6, zorder=2)
-    ax_c.errorbar(x_num, y_num, yerr=sd_num, color=C_NAVY, lw=1.65, marker="o", ms=3.8, mfc=C_NAVY, mec="white", mew=0.45, elinewidth=0.75, capsize=1.5, label="Numbers", zorder=4)
-    ax_c.errorbar(x_wrd, y_wrd, yerr=sd_wrd, color=C_TEAL_D, lw=1.65, marker="s", ms=3.6, mfc=C_TEAL_D, mec="white", mew=0.45, elinewidth=0.75, capsize=1.5, label="Words", zorder=4)
-    ax_c.annotate(f"+{y_num[0]:.1f}", (x_num[0], y_num[0]), xytext=(-2, 12), textcoords="offset points", ha="center", fontsize=5.8, fontweight="bold", color=C_NAVY)
-    ax_c.annotate(f"+{y_num[2]:.1f}", (x_num[2], y_num[2]), xytext=(0, 5.5), textcoords="offset points", ha="center", fontsize=6.0, fontweight="bold", color=C_NAVY)
-    ax_c.annotate(f"{y_wrd[0]:.1f}", (x_wrd[0], y_wrd[0]), xytext=(6, -2.5), textcoords="offset points", ha="left", fontsize=6.0, fontweight="bold", color=C_TEAL_D)
-    ax_c.annotate(f"+{y_wrd[1]:.1f}", (x_wrd[1], y_wrd[1]), xytext=(0, -14.5), textcoords="offset points", ha="center", fontsize=5.9, fontweight="bold", color=C_TEAL_D)
-    ax_c.text(0.97, -15.5, "Piece proxy helps", ha="right", va="center", fontsize=5.55, style="italic", color=C_SLATE_D)
-    ax_c.text(0.05, 83.5, "Piece proxy hurts", ha="left", va="center", fontsize=5.55, style="italic", color=C_NAVY)
+    ax_c.plot(x_num, r_num, color="#9AAAB8", lw=0.90, ls=":", marker=".", ms=2.4, label=r"Rand($k$)", zorder=2)
+    ax_c.plot(x_wrd, r_wrd, color="#9AAAB8", lw=0.90, ls=":", marker=".", ms=2.4, zorder=2)
+    ax_c.errorbar(x_num, y_num, yerr=sd_num, color=C_NAVY, lw=1.60, marker="o", ms=3.5, mfc=C_NAVY, mec="white", mew=0.45, elinewidth=0.72, capsize=1.4, label="Numbers", zorder=4)
+    ax_c.errorbar(x_wrd, y_wrd, yerr=sd_wrd, color=C_TEAL_D, lw=1.60, marker="s", ms=3.4, mfc=C_TEAL_D, mec="white", mew=0.45, elinewidth=0.72, capsize=1.4, label="Words", zorder=4)
+    ax_c.annotate(f"+{y_num[2]:.1f}", (x_num[2], y_num[2]), xytext=(-5, 7.5), textcoords="offset points", ha="center", fontsize=5.7, fontweight="bold", color=C_NAVY)
+    ax_c.annotate(f"{y_wrd[2]:.1f}", (x_wrd[2], y_wrd[2]), xytext=(4.5, -8.5), textcoords="offset points", ha="left", fontsize=5.7, fontweight="bold", color=C_TEAL_D)
+    ax_c.annotate(f"{y_wrd[0]:.1f}", (x_wrd[0], y_wrd[0]), xytext=(1.5, -9.5), textcoords="offset points", ha="left", fontsize=5.5, fontweight="bold", color=C_TEAL_D)
+    ax_c.annotate(f"+{y_wrd[3]:.1f}", (x_wrd[3], y_wrd[3]), xytext=(4, -12.0), textcoords="offset points", ha="left", fontsize=5.8, fontweight="bold", color=C_TEAL_D)
+    ax_c.annotate(f"+{y_num[4]:.1f}", (x_num[4], y_num[4]), xytext=(0, 5.5), textcoords="offset points", ha="center", fontsize=6.0, fontweight="bold", color=C_NAVY)
+    ax_c.text(0.16, 48.0, "Opposite\nsigns", ha="center", va="center", fontsize=5.2, style="italic", color="#8A5A44")
+    ax_c.text(0.98, -18.5, "Piece proxy helps", ha="right", va="center", fontsize=5.4, style="italic", color=C_SLATE_D)
+    ax_c.text(0.05, 84.5, "Piece proxy hurts", ha="left", va="center", fontsize=5.4, style="italic", color=C_NAVY)
     ax_c.set_xlim(0.02, 1.00)
-    ax_c.set_ylim(-26, 94)
-    ax_c.set_xticks([0.10, 0.40, 0.70, 0.95])
-    ax_c.set_xticklabels(["raw", "0.40", "0.70", "0.95"], fontsize=6.2)
+    ax_c.set_ylim(-33, 95)
+    ax_c.set_xticks([0.071, 0.25, 0.40, 0.70, 0.95])
+    ax_c.set_xticklabels(["0.07", "0.25", "0.40", "0.70", "0.95"], fontsize=5.9)
     ax_c.set_yticks([-20, 0, 20, 40, 60, 80])
     ax_c.set_xlabel("Matched cosine to exact", fontsize=6.6, labelpad=1.0)
     ax_c.set_ylabel(r"$\Delta$ Acc (Rem-$U_{\mathrm{c}}$$-$Unrot, pp)", fontsize=6.6, labelpad=1.5)
     ax_c.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.22), ncol=3, fontsize=5.8, handlelength=1.1, handletextpad=0.25, columnspacing=0.45)
     pos_c = ax_c.get_position()
-    fig.text(pos_c.x0 + pos_c.width * 0.50, 0.050, "(c) Cosine Phase Transition (L3.1)", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
+    fig.text(pos_c.x0 + pos_c.width * 0.50, 0.050, "(c) Cosine Sign Reversal (L3.1)", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
 
     out_pdf = out_dir / "fig3_real_transplant.pdf"
     fig.savefig(out_pdf)
@@ -337,9 +340,9 @@ def make_fig4_cpt_warmstart(out_dir: Path) -> None:
     ax_a.text(3.52, ar_nat + 0.9, f"Native {ar_nat:.1f}", ha="right", va="bottom", fontsize=6.3, color=C_TEAL_D)
     ax_a.text(3.52, hp_nat + 0.9, f"Native {hp_nat:.1f}", ha="right", va="bottom", fontsize=6.3, color=C_NAVY)
     ax_a.text(3.52, 41.6, "3k static (43.0)", ha="right", va="top", fontsize=6.3, color=C_SUB)
-    ax_a.plot(ix_a[:3], ar_full, marker="D", ms=4.2, mfc=C_TEAL, mec=C_FRAME, mew=0.45, lw=1.60, color=C_TEAL, label="TyDiQA-Ar", zorder=5)
-    ax_a.plot(ix_a, hp_full, marker="o", ms=4.3, mfc=C_NAVY, mec=C_FRAME, mew=0.45, lw=1.60, color=C_NAVY, label="Hotpot Full", zorder=5)
-    ax_a.plot(ix_a, hp_peft, marker="s", ms=4.0, mfc="white", mec=C_SKY_L, mew=1.00, lw=1.35, ls="--", color=C_SKY_L, label="PEFT", zorder=4)
+    ax_a.plot(ix_a[:3], ar_full, marker="D", ms=4.2, mfc=C_TEAL, mec=C_FRAME, mew=0.45, lw=1.60, color=C_TEAL, label="TyDiQA-Ar (CF1)", zorder=5)
+    ax_a.plot(ix_a, hp_full, marker="o", ms=4.3, mfc=C_NAVY, mec=C_FRAME, mew=0.45, lw=1.60, color=C_NAVY, label="Hotpot Full (EM)", zorder=5)
+    ax_a.plot(ix_a, hp_peft, marker="s", ms=4.0, mfc="white", mec=C_SKY_L, mew=1.00, lw=1.35, ls="--", color=C_SKY_L, label="PEFT (EM)", zorder=4)
     ax_a.text(2.12, ar_full[-1], f"{ar_full[-1]:.1f}", ha="left", va="center", fontsize=6.5, fontweight="bold", color=C_TEAL_D)
     ax_a.text(3.12, hp_full[-1] + 0.1, f"{hp_full[-1]:.1f}", ha="left", va="center", fontsize=6.5, fontweight="bold", color=C_NAVY)
     ax_a.text(3.12, hp_peft[-1] - 0.3, f"{hp_peft[-1]:.1f}", ha="left", va="center", fontsize=6.4, fontweight="bold", color=C_MID)
