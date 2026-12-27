@@ -94,12 +94,12 @@ def make_fig2_causal_localization(out_dir: Path) -> None:
     fig = plt.figure(figsize=(FIG_W, 2.38), facecolor="white")
     gs = fig.add_gridspec(
         1, 2, width_ratios=[1.27, 1.03],
-        left=0.145, right=0.988, top=0.845, bottom=0.225, wspace=0.35,
+        left=0.180, right=0.988, top=0.845, bottom=0.225, wspace=0.36,
     )
 
     ax = fig.add_subplot(gs[0, 0])
     rows = f2["segmentation_matrix_rows"]
-    col_labels = ["1d\n[3,1,1,1]", "2d\n[3,2]", "Short\n[2,3]", "Canon.\n[3,3,3]", "Early\n[1,3,2,3]", "Late\n[3,1,2,3]"]
+    col_labels = ["1-dig\n[3,1,1,1]", "2-dig\n[3,2]", "Short\n[2,3]", "Regular\n[3,3,3]", "Early\n[1,3,2,3]", "Late\n[3,1,2,3]"]
     n_rows, n_cols = len(rows), len(col_labels)
     navy_cmap = mcolors.LinearSegmentedColormap.from_list("navy_seq", ["#EBF3F9", "#BFD8EC", "#4980A8", C_NAVY])
 
@@ -142,9 +142,9 @@ def make_fig2_causal_localization(out_dir: Path) -> None:
 
     ax.plot([2.10, 2.10], [-0.52, n_rows - 0.42], color="#A4B6C6", lw=0.80, ls="--", zorder=4)
     ax.plot([-0.02, n_cols + 1.50], [0.50, 0.50], color="#A4B6C6", lw=0.80, ls="-", zorder=4)
-    ax.text(1.00, n_rows + 0.78, "Ends < 3d (Blocked)", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=C_SLATE_D, clip_on=False)
+    ax.text(1.00, n_rows + 0.78, "Ends < 3-dig (Blocked)", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=C_SLATE_D, clip_on=False)
     ax.plot([0.05, 1.95], [n_rows + 0.66, n_rows + 0.66], color=C_SLATE_M, lw=1.10, clip_on=False)
-    ax.text(4.20, n_rows + 0.78, "Ends = 3d (Continues)", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=C_NAVY, clip_on=False)
+    ax.text(4.20, n_rows + 0.78, "Ends = 3-dig (Continues)", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=C_NAVY, clip_on=False)
     ax.plot([2.24, 6.16], [n_rows + 0.66, n_rows + 0.66], color=C_NAVY, lw=1.10, clip_on=False)
     ax.text(n_cols + 0.92, n_rows + 0.78, r"Late$-$Early", ha="center", va="bottom", fontsize=6.7, fontweight="bold", color=C_TEAL_D, clip_on=False)
 
@@ -154,7 +154,7 @@ def make_fig2_causal_localization(out_dir: Path) -> None:
         ax.text(x_off, n_rows - 0.36, clbl, ha="center", va="bottom", fontsize=6.05, color="#334155", linespacing=1.04)
 
     ax.set_yticks(np.arange(n_rows))
-    ax.set_yticklabels([r["label"] for r in rows][::-1], fontsize=7.0, color=C_INK)
+    ax.set_yticklabels([r["label"] for r in rows][::-1], fontsize=6.5, color=C_INK)
     ax.tick_params(axis="y", length=0, pad=3)
     ax.set_xticks([])
     ax.set_xlim(-0.04, n_cols + 1.54)
@@ -209,7 +209,7 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     phase = json.loads((RESULTS_DIR / "cosine_phase_transition_results.json").read_text(encoding="utf-8"))["phase_transition"]
 
     fig = plt.figure(figsize=(FIG_W, 2.38), facecolor="white")
-    gs = fig.add_gridspec(1, 3, width_ratios=[0.95, 1.15, 1.05], left=0.062, right=0.988, top=0.815, bottom=0.268, wspace=0.24)
+    gs = fig.add_gridspec(1, 3, width_ratios=[0.95, 1.15, 1.05], left=0.062, right=0.988, top=0.815, bottom=0.295, wspace=0.24)
 
     ax_a = fig.add_subplot(gs[0, 0])
     _frame_axis(ax_a, "y")
@@ -217,7 +217,7 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     bw = 0.185
     ax_a.axvline(1.5, color="#C5D2DF", lw=0.75, ls="--", zorder=1)
     ax_a.bar(xg - 1.5 * bw, f3a["ridge"], bw, color=C_SLATE_M, edgecolor=C_FRAME, lw=0.38, label="Ridge", zorder=3)
-    ax_a.bar(xg - 0.5 * bw, f3a["random"], bw, color=C_FOG, edgecolor=C_FRAME, lw=0.38, label="Rand", zorder=3)
+    ax_a.bar(xg - 0.5 * bw, f3a["random"], bw, color=C_FOG, edgecolor=C_FRAME, lw=0.38, label="Random", zorder=3)
     ax_a.bar(xg + 0.5 * bw, f3a["focus"], bw, color=C_TEAL, edgecolor=C_FRAME, lw=0.38, label="FOCUS", zorder=3)
     ax_a.bar(xg + 1.5 * bw, f3a["mean"], bw, color=C_NAVY, edgecolor=C_FRAME, lw=0.38, label="Mean", zorder=3)
     ax_a.text(0.48, 102.5, "0% exposed", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_SLATE_D)
@@ -228,19 +228,19 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
         ax_a.text(idx - 1.5 * bw - 0.08, f3a["ridge"][idx] + 2.0, f"{f3a['ridge'][idx]:.0f}", ha="center", va="bottom", fontsize=5.8, color=C_SLATE_D, fontweight="bold")
         ax_a.text(idx + 1.5 * bw + 0.05, f3a["mean"][idx] + 2.0, f"{f3a['mean'][idx]:.0f}", ha="center", va="bottom", fontsize=5.8, color=C_NAVY, fontweight="bold")
     ax_a.set_xticks(xg)
-    ax_a.set_xticklabels(f3a["groups"], fontsize=6.0, linespacing=1.08)
+    ax_a.set_xticklabels(f3a["groups"], fontsize=5.35, linespacing=1.00)
     ax_a.set_xlim(-0.55, 3.55)
     ax_a.set_ylim(0, 111)
     ax_a.set_yticks([0, 25, 50, 75, 100])
     ax_a.set_ylabel("Task score (%)", fontsize=7.3, labelpad=2.0)
-    ax_a.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.22), ncol=4, fontsize=5.85, handlelength=0.8, handletextpad=0.22, columnspacing=0.45)
+    ax_a.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.22), ncol=4, fontsize=5.55, handlelength=0.75, handletextpad=0.20, columnspacing=0.35)
     pos_a = ax_a.get_position()
-    fig.text(pos_a.x0 + pos_a.width * 0.50, 0.050, "(a) Exposure Gates Separation", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
+    fig.text(pos_a.x0 + pos_a.width * 0.50, 0.050, "(a) Exposure Separates Methods", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
 
     ax_b = fig.add_subplot(gs[0, 1])
     _frame_axis(ax_b, "y")
     m_l3n, m_oln, m_qhz = med_num_zh["llama31_num_b50"], med_num_zh["olmo2_num_b50"], med_num_zh["qwen25_hanzi_fvt"]
-    cats = ["L3.1\nNum", "OLMo\nNum", "Q2.5\nPy", "L3.1\nEn", "Q2.5\nZH", "L3.1\nAr"]
+    cats = ["Llama\nMath", "OLMo\nMath", "Qwen\nCode", "Llama\nEnglish", "Qwen\nChinese", "Llama\nArabic"]
     nat_vals = [m_l3n["natural_acc_pct"], m_oln["natural_acc_pct"], med_py["natural_blend"]["pass1_pct"], med_en["natural_acc_pct"], m_qhz["natural_acc_pct"], med_ar["natural_fvt"]["char_f1_pct"]]
     keep_vals = [m_l3n["conditions"]["keep_U_const_only"]["mean_acc_pct"], m_oln["conditions"]["keep_U_const_only"]["mean_acc_pct"], med_py["keep_Uconst_3s_pass1_mean"], med_en["conditions"]["keep_U_const_only"]["mean_acc_pct"], m_qhz["conditions"]["keep_U_const_only"]["mean_acc_pct"], med_ar["keep_Uconst_3s_charf1_mean"]]
     keep_sd = [m_l3n["conditions"]["keep_U_const_only"]["std_acc_pct"], m_oln["conditions"]["keep_U_const_only"]["std_acc_pct"], float(np.std(med_py["keep_Uconst_3s_pass1_accs"])), med_en["conditions"]["keep_U_const_only"]["std_acc_pct"], m_qhz["conditions"]["keep_U_const_only"]["std_acc_pct"], float(np.std(med_ar["keep_Uconst_3s_charf1_accs"]))]
@@ -253,20 +253,20 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     bw_b = 0.19
     ek = dict(ecolor=C_FRAME, elinewidth=0.50, capthick=0.40)
     ax_b.axvline(2.5, color="#C5D2DF", lw=0.75, ls="--", zorder=1)
-    ax_b.bar(xc - 1.5 * bw_b, nat_vals, bw_b, color=C_SLATE_M, edgecolor=C_FRAME, lw=0.38, label="Unrot", zorder=3)
-    ax_b.bar(xc - 0.5 * bw_b, keep_vals, bw_b, yerr=keep_sd, capsize=0.9, error_kw=ek, color=C_FOG, edgecolor=C_FRAME, lw=0.38, label=r"Keep-$U_{\mathrm{c}}$", zorder=3)
-    ax_b.bar(xc + 0.5 * bw_b, rot_vals, bw_b, yerr=rot_sd, capsize=0.9, error_kw=ek, color=C_TEAL, edgecolor=C_FRAME, lw=0.38, label="Rot", zorder=3)
-    ax_b.bar(xc + 1.5 * bw_b, rem_vals, bw_b, yerr=rem_sd, capsize=0.9, error_kw=ek, color=C_NAVY, edgecolor=C_FRAME, lw=0.38, label=r"Rem-$U_{\mathrm{c}}$", zorder=3)
+    ax_b.bar(xc - 1.5 * bw_b, nat_vals, bw_b, color=C_SLATE_M, edgecolor=C_FRAME, lw=0.38, label="Raw", zorder=3)
+    ax_b.bar(xc - 0.5 * bw_b, keep_vals, bw_b, yerr=keep_sd, capsize=0.9, error_kw=ek, color=C_FOG, edgecolor=C_FRAME, lw=0.38, label=r"Keep $U_{\mathrm{c}}$", zorder=3)
+    ax_b.bar(xc + 0.5 * bw_b, rot_vals, bw_b, yerr=rot_sd, capsize=0.9, error_kw=ek, color=C_TEAL, edgecolor=C_FRAME, lw=0.38, label="Rotated", zorder=3)
+    ax_b.bar(xc + 1.5 * bw_b, rem_vals, bw_b, yerr=rem_sd, capsize=0.9, error_kw=ek, color=C_NAVY, edgecolor=C_FRAME, lw=0.38, label=r"Remove $U_{\mathrm{c}}$", zorder=3)
     ax_b.text(1.0, 102.5, "Formal symbols", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_NAVY)
     ax_b.text(4.0, 102.5, "Natural language", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_TEAL_D)
     ax_b.set_xticks(xc)
-    ax_b.set_xticklabels(cats, fontsize=5.85, linespacing=1.06)
+    ax_b.set_xticklabels(cats, fontsize=5.35, linespacing=1.06)
     ax_b.set_xlim(-0.58, 5.58)
     ax_b.set_ylim(0, 111)
     ax_b.set_yticks([0, 25, 50, 75, 100])
-    ax_b.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.22), ncol=4, fontsize=5.75, handlelength=0.8, handletextpad=0.20, columnspacing=0.38)
+    ax_b.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.22), ncol=4, fontsize=5.35, handlelength=0.72, handletextpad=0.18, columnspacing=0.30)
     pos_b = ax_b.get_position()
-    fig.text(pos_b.x0 + pos_b.width * 0.50, 0.050, "(b) Double Dissociation (6 Settings)", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
+    fig.text(pos_b.x0 + pos_b.width * 0.50, 0.050, "(b) Opposing Domain Effects (6 Tasks)", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
 
     ax_c = fig.add_subplot(gs[0, 2])
     _frame_axis(ax_c, "y")
@@ -284,7 +284,7 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     ax_c.axhspan(-34, 0, color="#EEF3F6", alpha=0.85, zorder=0)
     ax_c.axvspan(0.05, 0.27, color="#F3EAE4", alpha=0.38, zorder=0)
     ax_c.axhline(0, color="#5C6F82", lw=0.85, ls="--", zorder=1)
-    ax_c.plot(x_num, r_num, color="#9AAAB8", lw=0.90, ls=":", marker=".", ms=2.4, label=r"Rand($k$)", zorder=2)
+    ax_c.plot(x_num, r_num, color="#9AAAB8", lw=0.90, ls=":", marker=".", ms=2.4, label=r"Random($k$)", zorder=2)
     ax_c.plot(x_wrd, r_wrd, color="#9AAAB8", lw=0.90, ls=":", marker=".", ms=2.4, zorder=2)
     ax_c.errorbar(x_num, y_num, yerr=sd_num, color=C_NAVY, lw=1.60, marker="o", ms=3.5, mfc=C_NAVY, mec="white", mew=0.45, elinewidth=0.72, capsize=1.4, label="Numbers", zorder=4)
     ax_c.errorbar(x_wrd, y_wrd, yerr=sd_wrd, color=C_TEAL_D, lw=1.60, marker="s", ms=3.4, mfc=C_TEAL_D, mec="white", mew=0.45, elinewidth=0.72, capsize=1.4, label="Words", zorder=4)
@@ -294,18 +294,18 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     ax_c.annotate(f"+{y_wrd[3]:.1f}", (x_wrd[3], y_wrd[3]), xytext=(4, -12.0), textcoords="offset points", ha="left", fontsize=5.8, fontweight="bold", color=C_TEAL_D)
     ax_c.annotate(f"+{y_num[4]:.1f}", (x_num[4], y_num[4]), xytext=(0, 5.5), textcoords="offset points", ha="center", fontsize=6.0, fontweight="bold", color=C_NAVY)
     ax_c.text(0.16, 48.0, "Opposite\nsigns", ha="center", va="center", fontsize=5.2, style="italic", color="#8A5A44")
-    ax_c.text(0.98, -18.5, "Piece proxy helps", ha="right", va="center", fontsize=5.4, style="italic", color=C_SLATE_D)
-    ax_c.text(0.05, 84.5, "Piece proxy hurts", ha="left", va="center", fontsize=5.4, style="italic", color=C_NAVY)
+    ax_c.text(0.98, -18.5, "Piece alignment helps", ha="right", va="center", fontsize=5.2, style="italic", color=C_SLATE_D)
+    ax_c.text(0.05, 84.5, "Piece alignment hurts", ha="left", va="center", fontsize=5.2, style="italic", color=C_NAVY)
     ax_c.set_xlim(0.02, 1.00)
     ax_c.set_ylim(-33, 95)
     ax_c.set_xticks([0.071, 0.25, 0.40, 0.70, 0.95])
     ax_c.set_xticklabels(["0.07", "0.25", "0.40", "0.70", "0.95"], fontsize=5.9)
     ax_c.set_yticks([-20, 0, 20, 40, 60, 80])
     ax_c.set_xlabel("Matched cosine to exact", fontsize=6.6, labelpad=1.0)
-    ax_c.set_ylabel(r"$\Delta$ Acc (Rem-$U_{\mathrm{c}}$$-$Unrot, pp)", fontsize=6.6, labelpad=1.5)
-    ax_c.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.22), ncol=3, fontsize=5.8, handlelength=1.1, handletextpad=0.25, columnspacing=0.45)
+    ax_c.set_ylabel(r"$\Delta$ Accuracy (Remove $U_{\mathrm{c}}$ $-$ Raw, pp)", fontsize=6.2, labelpad=1.5)
+    ax_c.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.22), ncol=3, fontsize=5.55, handlelength=1.0, handletextpad=0.22, columnspacing=0.38)
     pos_c = ax_c.get_position()
-    fig.text(pos_c.x0 + pos_c.width * 0.50, 0.050, "(c) Cosine Sign Reversal (L3.1)", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
+    fig.text(pos_c.x0 + pos_c.width * 0.50, 0.050, "(c) Cosine Sign Reversal (Llama-3.1)", ha="center", va="top", fontsize=7.5, family="serif", fontweight="bold", color=C_INK)
 
     out_pdf = out_dir / "fig3_real_transplant.pdf"
     fig.savefig(out_pdf)
@@ -339,10 +339,10 @@ def make_fig4_cpt_warmstart(out_dir: Path) -> None:
     ax_a.axhline(43.0, color=C_SLATE_M, ls="--", lw=0.80, alpha=0.80, zorder=2)
     ax_a.text(3.52, ar_nat + 0.9, f"Native {ar_nat:.1f}", ha="right", va="bottom", fontsize=6.3, color=C_TEAL_D)
     ax_a.text(3.52, hp_nat + 0.9, f"Native {hp_nat:.1f}", ha="right", va="bottom", fontsize=6.3, color=C_NAVY)
-    ax_a.text(3.52, 41.6, "3k static (43.0)", ha="right", va="top", fontsize=6.3, color=C_SUB)
-    ax_a.plot(ix_a[:3], ar_full, marker="D", ms=4.2, mfc=C_TEAL, mec=C_FRAME, mew=0.45, lw=1.60, color=C_TEAL, label="TyDiQA-Ar (CF1)", zorder=5)
-    ax_a.plot(ix_a, hp_full, marker="o", ms=4.3, mfc=C_NAVY, mec=C_FRAME, mew=0.45, lw=1.60, color=C_NAVY, label="Hotpot Full (EM)", zorder=5)
-    ax_a.plot(ix_a, hp_peft, marker="s", ms=4.0, mfc="white", mec=C_SKY_L, mew=1.00, lw=1.35, ls="--", color=C_SKY_L, label="PEFT (EM)", zorder=4)
+    ax_a.text(3.52, 41.6, "3k retained (43.0)", ha="right", va="top", fontsize=6.3, color=C_SUB)
+    ax_a.plot(ix_a[:3], ar_full, marker="D", ms=4.2, mfc=C_TEAL, mec=C_FRAME, mew=0.45, lw=1.60, color=C_TEAL, label="Arabic (Char F1)", zorder=5)
+    ax_a.plot(ix_a, hp_full, marker="o", ms=4.3, mfc=C_NAVY, mec=C_FRAME, mew=0.45, lw=1.60, color=C_NAVY, label="HotpotQA Full", zorder=5)
+    ax_a.plot(ix_a, hp_peft, marker="s", ms=4.0, mfc="white", mec=C_SKY_L, mew=1.00, lw=1.35, ls="--", color=C_SKY_L, label="HotpotQA Partial", zorder=4)
     ax_a.text(2.12, ar_full[-1], f"{ar_full[-1]:.1f}", ha="left", va="center", fontsize=6.5, fontweight="bold", color=C_TEAL_D)
     ax_a.text(3.12, hp_full[-1] + 0.1, f"{hp_full[-1]:.1f}", ha="left", va="center", fontsize=6.5, fontweight="bold", color=C_NAVY)
     ax_a.text(3.12, hp_peft[-1] - 0.3, f"{hp_peft[-1]:.1f}", ha="left", va="center", fontsize=6.4, fontweight="bold", color=C_MID)
@@ -357,7 +357,7 @@ def make_fig4_cpt_warmstart(out_dir: Path) -> None:
     pos_a = ax_a.get_position()
     a_mid = pos_a.x0 + pos_a.width * 0.50
     h_a, l_a = ax_a.get_legend_handles_labels()
-    fig.legend(h_a, l_a, frameon=False, loc="upper center", bbox_to_anchor=(a_mid, 0.985), ncol=3, fontsize=6.4, handlelength=1.15, handletextpad=0.30, columnspacing=0.60)
+    fig.legend(h_a, l_a, frameon=False, loc="upper center", bbox_to_anchor=(a_mid + 0.012, 0.985), ncol=3, fontsize=5.55, handlelength=0.95, handletextpad=0.24, columnspacing=0.68)
     fig.text(a_mid, 0.056, "(a) Brief Prose Training on QA", ha="center", va="top", fontsize=8.0, family="serif", fontweight="bold", color=C_INK)
 
     ck_b = ["0", "2000000", "5000000", "10000000", "25000000"]
@@ -401,12 +401,12 @@ def make_fig4_cpt_warmstart(out_dir: Path) -> None:
     pos_b1, pos_b2 = ax_b1.get_position(), ax_b2.get_position()
     b_mid = 0.5 * (pos_b1.x0 + pos_b2.x1)
     leg_b = [
-        plt.Line2D([0], [0], marker="o", ms=4.3, mfc=C_NAVY, mec=C_FRAME, mew=0.45, lw=1.65, color=C_NAVY, label="ProjDigit (Pre-Projected)"),
+        plt.Line2D([0], [0], marker="o", ms=4.3, mfc=C_NAVY, mec=C_FRAME, mew=0.45, lw=1.65, color=C_NAVY, label="ProjDigit"),
         plt.Line2D([0], [0], marker="s", ms=4.0, mfc="white", mec=C_TEAL, mew=1.05, lw=1.45, ls="--", color=C_TEAL, label="Raw OMP-16"),
     ]
     fig.legend(handles=leg_b, frameon=False, loc="upper center", bbox_to_anchor=(b_mid, 0.985), ncol=2, fontsize=6.8, handlelength=1.7, columnspacing=1.1)
-    fig.text(b_mid, 0.125, r"Unique CPT tokens (Llama-3.2-3B, untied native $W_U$)", ha="center", va="top", fontsize=7.6, color=C_INK)
-    fig.text(b_mid, 0.056, "(b) 25M Math Scaling: Collision Removal vs. Raw OMP-16", ha="center", va="top", fontsize=8.0, family="serif", fontweight="bold", color=C_INK)
+    fig.text(b_mid, 0.125, r"Training tokens (Llama-3.2-3B, untied native $W_U$)", ha="center", va="top", fontsize=7.6, color=C_INK)
+    fig.text(b_mid, 0.056, "(b) 25M Math Training: ProjDigit vs. Raw OMP-16", ha="center", va="top", fontsize=8.0, family="serif", fontweight="bold", color=C_INK)
 
     out_pdf = out_dir / "fig4_cpt_warmstart.pdf"
     fig.savefig(out_pdf)
@@ -425,18 +425,18 @@ def make_fig5_patching_and_kl(out_dir: Path) -> None:
     _frame_axis(ax, "y")
     xb = np.arange(len(f5["labels"]))
     ax.axvspan(3.5, 5.3, facecolor=T_MIST, alpha=0.65, edgecolor="none", zorder=0)
-    ax.text(4.58, 66.0, "OLMo donor\noverwrite", ha="center", va="center", fontsize=6.3, color=C_TEAL, style="italic", linespacing=1.10, bbox=dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.78), zorder=5)
-    ax.plot(np.arange(4), f5["llama31_nec_pd_pct"], marker="o", ms=4.4, mfc=C_NAVY, mec=C_FRAME, mew=0.5, lw=1.25, color=C_NAVY, label=r"L3.1 3d$\rightarrow$4d $P(\mathcal{D})$", zorder=4)
-    ax.plot(xb, f5["olmo_nec_pd_pct"], marker="s", ms=4.2, mfc=C_SKY, mec=C_FRAME, mew=0.5, lw=1.25, color=C_MID, label=r"OLMo 3d$\rightarrow$4d $P(\mathcal{D})$", zorder=4)
-    ax.plot(xb, f5["olmo_suff_donor_copy_pct"], marker="D", ms=4.1, mfc=C_TEAL, mec=C_FRAME, mew=0.5, lw=1.15, ls="--", color=C_TEAL, label="OLMo donor copy", zorder=3)
+    ax.text(4.52, 66.0, "OLMo-2 copies\nsource digit", ha="center", va="center", fontsize=6.1, color=C_TEAL, style="italic", linespacing=1.10, bbox=dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.78), zorder=5)
+    ax.plot(np.arange(4), f5["llama31_nec_pd_pct"], marker="o", ms=4.4, mfc=C_NAVY, mec=C_FRAME, mew=0.5, lw=1.25, color=C_NAVY, label=r"Llama-3.1 stalled$\rightarrow$intact", zorder=4)
+    ax.plot(xb, f5["olmo_nec_pd_pct"], marker="s", ms=4.2, mfc=C_SKY, mec=C_FRAME, mew=0.5, lw=1.25, color=C_MID, label=r"OLMo-2 stalled$\rightarrow$intact", zorder=4)
+    ax.plot(xb, f5["olmo_suff_donor_copy_pct"], marker="D", ms=4.1, mfc=C_TEAL, mec=C_FRAME, mew=0.5, lw=1.15, ls="--", color=C_TEAL, label="OLMo-2 source copy", zorder=3)
     ax.set_xticks(xb)
     ax.set_xticklabels(f5["labels"], fontsize=6.6)
     ax.set_xlim(-0.3, 5.3)
     ax.set_ylim(-5, 108)
     ax.set_yticks([0, 25, 50, 75, 100])
-    ax.set_ylabel("Mass / copy rate (%)", fontsize=7.8)
-    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(-0.03, 1.30), ncol=2, fontsize=6.8, handlelength=1.2, columnspacing=0.6)
-    ax.text(0.50, -0.35, "(a) Checkpoint-Specific MLP Depth", transform=ax.transAxes, ha="center", va="top", fontsize=7.9, fontweight="bold", color=C_INK)
+    ax.set_ylabel("Digit mass / copy rate (%)", fontsize=7.5)
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(-0.03, 1.30), ncol=2, fontsize=6.1, handlelength=1.1, columnspacing=0.45)
+    ax.text(0.50, -0.35, "(a) Model-Specific Late MLP Patching", transform=ax.transAxes, ha="center", va="top", fontsize=7.9, fontweight="bold", color=C_INK)
 
     ax = fig.add_subplot(gs[0, 1])
     _frame_axis(ax, "both")
@@ -453,19 +453,19 @@ def make_fig5_patching_and_kl(out_dir: Path) -> None:
     ys_no = np.array([p["loss_pp"] for p in f5["nemo_transfer_olmo2"]])
 
     x_grid = np.logspace(-2.6, 0.12, 120)
-    ax.plot(x_grid, np.clip(sl_l3 * np.log10(x_grid) + ic_l3, 0.0, 100.0), ls="--", lw=1.10, color=C_NAVY, label="L3.1 Q2.5 fit", zorder=3)
-    ax.plot(x_grid, np.clip(sl_ol * np.log10(x_grid) + ic_ol, 0.0, 100.0), ls=":", lw=1.25, color=C_MID, label="OLMo Q2.5 fit", zorder=3)
-    ax.scatter(xs_n3, ys_n3, marker="o", s=26, facecolors=C_NAVY, edgecolors=C_FRAME, lw=0.55, zorder=5, label=r"L3.1$\rightarrow$Nemo")
-    ax.scatter(xs_no, ys_no, marker="^", s=30, facecolors=C_SKY, edgecolors=C_FRAME, lw=0.55, zorder=6, label=r"OLMo$\rightarrow$Nemo")
-    ax.text(0.0038, 65.0, rf"L3.1: $R^2_{{\mathrm{{pred}}}}{{=}}{f5['r2_pred_llama31']:.2f}$", fontsize=7.0, color=C_NAVY)
-    ax.text(0.15, 11.0, rf"OLMo: $R^2_{{\mathrm{{pred}}}}{{=}}{f5['r2_pred_olmo2']:.2f}$", fontsize=7.0, color=C_MID)
+    ax.plot(x_grid, np.clip(sl_l3 * np.log10(x_grid) + ic_l3, 0.0, 100.0), ls="--", lw=1.10, color=C_NAVY, label="Llama-3.1 (Qwen2.5 fit)", zorder=3)
+    ax.plot(x_grid, np.clip(sl_ol * np.log10(x_grid) + ic_ol, 0.0, 100.0), ls=":", lw=1.25, color=C_MID, label="OLMo-2 (Qwen2.5 fit)", zorder=3)
+    ax.scatter(xs_n3, ys_n3, marker="o", s=26, facecolors=C_NAVY, edgecolors=C_FRAME, lw=0.55, zorder=5, label=r"Llama-3.1$\rightarrow$Nemo")
+    ax.scatter(xs_no, ys_no, marker="^", s=30, facecolors=C_SKY, edgecolors=C_FRAME, lw=0.55, zorder=6, label=r"OLMo-2$\rightarrow$Nemo")
+    ax.text(0.0038, 65.0, rf"Llama-3.1: $R^2_{{\mathrm{{pred}}}}{{=}}{f5['r2_pred_llama31']:.2f}$", fontsize=6.8, color=C_NAVY)
+    ax.text(0.11, 11.0, rf"OLMo-2: $R^2_{{\mathrm{{pred}}}}{{=}}{f5['r2_pred_olmo2']:.2f}$", fontsize=6.8, color=C_MID)
     ax.set_xscale("log")
     ax.set_xlim(2.5e-3, 1.45)
     ax.set_ylim(-4, 80)
     ax.set_yticks([0, 20, 40, 60, 80])
     ax.set_xlabel("Next-token KL (40 reference traces)", fontsize=7.6)
-    ax.set_ylabel("Held-out 210 loss (pp)", fontsize=7.8)
-    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(-0.03, 1.30), ncol=2, fontsize=6.8, handlelength=1.2, columnspacing=0.6)
+    ax.set_ylabel("Held-out accuracy loss (pp)", fontsize=7.6)
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(-0.03, 1.30), ncol=2, fontsize=6.1, handlelength=1.1, columnspacing=0.45)
     ax.text(0.50, -0.35, "(b) Zero-Refit KL Transfer Across Donors", transform=ax.transAxes, ha="center", va="top", fontsize=7.9, fontweight="bold", color=C_INK)
 
     out_pdf = out_dir / "fig5_patching_and_kl.pdf"
@@ -481,29 +481,37 @@ def make_fig6_depth_damping_and_kl(out_dir: Path) -> None:
     f5 = summary["fig5_patching_and_kl"]
 
     fig = plt.figure(figsize=(FIG_W, 2.25), facecolor="white")
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.02, 1.00], left=0.072, right=0.985, top=0.79, bottom=0.26, wspace=0.26)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.02, 1.00], left=0.072, right=0.985, top=0.755, bottom=0.26, wspace=0.26)
 
     ax = fig.add_subplot(gs[0, 0])
     _frame_axis(ax, "y")
     l3, ol = f6["llama31_cos070"], f6["olmo2_cos070"]
     xs = np.arange(len(l3["isotropic"]))
     ax.fill_between(xs, l3["isotropic"], l3["structured"], color=T_MIST, alpha=0.55, zorder=1)
-    ax.plot(xs, l3["isotropic"], lw=1.30, color=C_NAVY, ls="-", label="L3.1 Isotropic", zorder=3)
-    ax.plot(xs, l3["shared_rot"], lw=1.15, color=C_SKY_L, ls=":", label="L3.1 Shared-Rot", zorder=4)
-    ax.plot(xs, l3["structured"], lw=1.35, color=C_TEAL, ls="-", label="L3.1 Structured", zorder=5)
-    ax.plot(xs, ol["isotropic"], lw=1.10, color=C_MID, ls="--", label="OLMo Isotropic", zorder=3)
-    ax.plot(xs, ol["structured"], lw=1.15, color=C_TEAL_L, ls="--", label="OLMo Structured", zorder=4)
+    ax.plot(xs, l3["isotropic"], lw=1.30, color=C_NAVY, ls="-", label="Llama-3.1 Random", zorder=3)
+    ax.plot(xs, l3["shared_rot"], lw=1.15, color=C_SKY_L, ls=":", label="Llama-3.1 Rotated", zorder=4)
+    ax.plot(xs, l3["structured"], lw=1.35, color=C_TEAL, ls="-", label="Llama-3.1 Piece-Aligned", zorder=5)
+    ax.plot(xs, ol["isotropic"], lw=1.10, color=C_MID, ls="--", label="OLMo-2 Random", zorder=3)
+    ax.plot(xs, ol["structured"], lw=1.15, color=C_TEAL_L, ls="--", label="OLMo-2 Piece-Aligned", zorder=4)
+    ax.annotate("Random / rotated damped\n55–65× (Llama-3.1)", xy=(25.5, l3["isotropic"][25]), xytext=(13.5, 0.044),
+                fontsize=5.5, color=C_NAVY, style="italic", linespacing=1.05, va="bottom",
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.88),
+                arrowprops=dict(arrowstyle="-|>", color=C_NAVY, lw=0.65, mutation_scale=5.8, connectionstyle="arc3,rad=-0.08"))
+    ax.annotate("Piece-aligned 14.6× (Llama-3.1)\n& 10.7× (OLMo-2) at Layer 32", xy=(31.5, l3["structured"][-1]), xytext=(10.2, 0.250),
+                fontsize=5.7, color=C_TEAL, style="italic", linespacing=1.08,
+                arrowprops=dict(arrowstyle="-|>", color=C_TEAL, lw=0.65, mutation_scale=6.0, connectionstyle="arc3,rad=-0.12"))
     ax.set_xlim(0, len(xs))
     ax.set_xticks([0, 8, 16, 24, 32])
     ax.set_ylim(0, max(max(l3["structured"]), max(ol["structured"])) * 1.12)
     ax.set_xlabel("Transformer layer", fontsize=7.6)
     ax.set_ylabel("Hidden cosine distance", fontsize=7.8)
-    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(-0.03, 1.33), ncol=3, fontsize=6.0, handlelength=1.0, columnspacing=0.4)
-    ax.text(0.50, -0.35, "(a) Matched Layerwise Persistence (cos=0.70)", transform=ax.transAxes, ha="center", va="top", fontsize=7.9, fontweight="bold", color=C_INK)
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(-0.05, 1.40), ncol=2, fontsize=5.65, handlelength=1.0, columnspacing=0.45)
+    ax.text(0.50, -0.35, "(a) Matched Layerwise Persistence (cos = 0.70)", transform=ax.transAxes, ha="center", va="top", fontsize=7.9, fontweight="bold", color=C_INK)
 
     ax = fig.add_subplot(gs[0, 1])
     _frame_axis(ax, "both")
     ax.axvspan(1.5e-3, 3.0e-2, facecolor=T_MINT, alpha=0.50, edgecolor="none", zorder=0)
+    ax.text(2.1e-3, 16.5, "Low drift\n(random / orth.)", ha="left", va="bottom", fontsize=5.9, color=C_SKY_L, style="italic", linespacing=1.08)
     for pts, col, fc_alt in [(f5["qwen25_fit_llama31"], C_NAVY, C_NAVY), (f5["qwen25_fit_olmo2"], C_MID, C_SKY)]:
         for p in pts:
             kl = max(1.5e-3, p["kl"])
@@ -515,20 +523,20 @@ def make_fig6_depth_damping_and_kl(out_dir: Path) -> None:
                 mk, fc, ec = "s", "none", col
             ax.scatter([kl], [p["loss_pp"]], marker=mk, s=26, facecolors=fc, edgecolors=ec, lw=0.65 if fc != "none" else 0.95, zorder=4)
     leg_b = [
-        plt.Line2D([0], [0], marker="o", color="w", mfc=C_NAVY, mec=C_FRAME, mew=0.5, ms=4.3, label="L3.1 Iso/Out"),
-        plt.Line2D([0], [0], marker="o", color="w", mfc=C_SKY, mec=C_FRAME, mew=0.5, ms=4.3, label="OLMo Iso/Out"),
+        plt.Line2D([0], [0], marker="o", color="w", mfc=C_NAVY, mec=C_FRAME, mew=0.5, ms=4.3, label="Llama-3.1 Random/Orth."),
+        plt.Line2D([0], [0], marker="o", color="w", mfc=C_SKY, mec=C_FRAME, mew=0.5, ms=4.3, label="OLMo-2 Random/Orth."),
         plt.Line2D([0], [0], marker="D", color="w", mfc=C_TEAL, mec=C_FRAME, mew=0.5, ms=4.1, label="In-Subspace"),
-        plt.Line2D([0], [0], marker="s", color="w", mfc="none", mec=C_NAVY, mew=0.95, ms=4.3, label="Structured"),
+        plt.Line2D([0], [0], marker="s", color="w", mfc="none", mec=C_NAVY, mew=0.95, ms=4.3, label="Piece-Aligned"),
     ]
-    ax.text(2.1e-3, 68.0, r"L3.1: $\rho{=}0.91,\ R^2{=}0.92$", fontsize=6.8, color=C_NAVY)
-    ax.text(2.1e-3, 57.5, r"OLMo: $\rho{=}0.96,\ R^2{=}0.86$", fontsize=6.8, color=C_MID)
-    ax.text(2.1e-3, 47.0, r"Cosine: $R^2{\leq}0.04$ (NS)", fontsize=6.6, color=C_SUB, style="italic")
+    ax.text(2.1e-3, 68.0, r"Llama-3.1: $\rho{=}0.91,\ R^2{=}0.92$", fontsize=6.5, color=C_NAVY)
+    ax.text(2.1e-3, 57.5, r"OLMo-2: $\rho{=}0.96,\ R^2{=}0.86$", fontsize=6.5, color=C_MID)
+    ax.text(2.1e-3, 47.0, r"Cosine: $R^2{\leq}0.04$ (not sig.)", fontsize=6.3, color=C_SUB, style="italic")
     ax.set_xscale("log")
     ax.set_xlim(1.5e-3, 1.35)
     ax.set_ylim(-5, 78)
     ax.set_xlabel("Next-token KL (items 1–40)", fontsize=7.6)
-    ax.set_ylabel("Held-out 210 loss (pp)", fontsize=7.8)
-    ax.legend(handles=leg_b, frameon=False, loc="upper left", bbox_to_anchor=(-0.03, 1.30), ncol=2, fontsize=6.8, handlelength=0.9, columnspacing=0.6)
+    ax.set_ylabel("Held-out accuracy loss (pp)", fontsize=7.6)
+    ax.legend(handles=leg_b, frameon=False, loc="upper left", bbox_to_anchor=(-0.05, 1.30), ncol=2, fontsize=5.9, handlelength=0.9, columnspacing=0.45)
     ax.text(0.50, -0.35, "(b) Disjoint 40/210 KL Prediction", transform=ax.transAxes, ha="center", va="top", fontsize=7.9, fontweight="bold", color=C_INK)
 
     out_pdf = out_dir / "fig6_depth_damping_and_kl.pdf"

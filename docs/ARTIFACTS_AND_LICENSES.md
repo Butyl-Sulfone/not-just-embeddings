@@ -6,10 +6,10 @@ This document summarizes every pretrained checkpoint, external dataset, software
 
 | Artifact | Location | Size / Scope | License | Intended Use |
 |---|---|---|---|---|
-| Experimental & Analysis Codebase | `src/`, `tests/` | 30 Python files in `src/` + CPU smoke test | MIT License | Research diagnostics for tokenizer transplantation |
+| Experimental & Analysis Codebase | `src/`, `tests/` | 33 Python files in `src/` + CPU smoke test | MIT License | Research diagnostics for tokenizer transplantation |
 | Korean Polite Q&A Probe | `data/korean_qa_60.json` | 60 everyday general-knowledge items (Korean) | MIT License | Diagnostic probe for Hangul multi-syllable suffix stopping |
 | Turkish Morphology & Factual Q&A Probe | `data/turkish_qa_60.json` | 40 factual + 20 inflected items (Turkish) | MIT License | Diagnostic probe for diacritic & agglutinative suffix stopping |
-| Aggregated Result Ledgers | `results/*.json` | 17 aggregated metric JSON files | MIT License | Reproducing Tables 1–14 and Figures 1–6 |
+| Aggregated Result Ledgers | `results/*.json` | 20 aggregated metric JSON files | MIT License | Reproducing Tables 1–14 and Figures 1–6 |
 
 Both newly created Q&A probes were drafted by the authors with LLM assistance and manually verified item-by-item for factual unambiguity, zero personally identifying information (PII), and zero offensive content. No human subjects or paid crowdworkers participated. For existing public benchmarks and corpora listed below, we conduct no new web scraping or personal-data collection, rely on upstream curation and PII/safety filtering (e.g., FineWeb-Edu and established academic splits), and redistribute zero third-party text.
 
@@ -45,8 +45,8 @@ All checkpoints were used strictly for non-commercial academic evaluation consis
 | HumanEval | `openai/openai_humaneval` (`test`, 164 items) | MIT License |
 | MBPP (Sanitized) | `google-research-datasets/mbpp` (`train` cal., `test` 257 items) | CC BY 4.0 |
 | MGSM (zh, th) | `juletxara/mgsm` (`test`, 250 items each) | CC BY 4.0 (upstream) / CC BY-SA 4.0 (HF) |
-| TyDiQA-GoldP | `google-research-datasets/tydiqa` (`train` cal., `validation` 250/lang) | Apache 2.0 |
-| HotpotQA | `hotpotqa/hotpot_qa` (`distractor` validation, 150 & 500 slices) | CC BY-SA 4.0 |
+| TyDiQA-GoldP | `google-research-datasets/tydiqa` (`train` cal., `validation` 250/lang & full Arabic 921) | Apache 2.0 |
+| HotpotQA | `hotpotqa/hotpot_qa` (`distractor` validation, 150, 500, & full 7,405) | CC BY-SA 4.0 |
 | FineWeb-Edu | `HuggingFaceFW/fineweb-edu` (decontaminated prose streams) | ODC-By 1.0 |
 | MetaMathQA | `meta-math/MetaMathQA` (`train`, decontaminated) | MIT License |
 | Arabic Wikipedia Prose | `google-research-datasets/tydiqa` (`secondary_task`, disjoint `train` `context` Wikipedia passages) | Apache 2.0 (TyDiQA) / CC BY-SA 4.0 (Wikipedia) |

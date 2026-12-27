@@ -24,7 +24,7 @@ python3 src/make_figures.py --output-dir figures
 
 ## Compute & Software Environment (Reproducibility Specification)
 
-All GPU experiments were executed on a single NVIDIA RTX PRO 6000 (96 GB VRAM) GPU totaling roughly 127 GPU-hours.
+All GPU experiments were executed on a single NVIDIA RTX PRO 6000 (96 GB VRAM) GPU totaling roughly 130 GPU-hours.
 
 | Component | Version / Specification |
 |---|---|
@@ -43,6 +43,7 @@ See [docs/ARTIFACTS_AND_LICENSES.md](docs/ARTIFACTS_AND_LICENSES.md) and [THIRD_
 |---|---|
 | `data/korean_qa_60.json` | 60 Korean polite-ending diagnostic Q&A items & scoring rules (Appendix B.1, C.1, Table 5) |
 | `data/turkish_qa_60.json` | 60 Turkish factual & agglutinative inflection Q&A items (Appendix B.1, C.1, Table 5) |
+| `docs/ARR_CHECKLIST.md` | Item-by-item ARR January Responsible NLP Research Checklist mapping (Sections A–E) |
 | `docs/ARTIFACTS_AND_LICENSES.md` | Complete license, parameter-count, and intended-use summary for all models, datasets, and code |
 | `docs/STATISTICAL_TESTS.md` | Complete exact McNemar & 10,000-draw bootstrap ledger backing Table 5 and expanded runs |
 | `docs/SUPPLEMENTARY_TABLES.md` | Auxiliary controls: batch-size/parser audits, intermediate checkpoints, and split provenance |
@@ -57,6 +58,7 @@ See [docs/ARTIFACTS_AND_LICENSES.md](docs/ARTIFACTS_AND_LICENSES.md) and [THIRD_
 | `src/normcap_dial_and_projdigit.py` | `NormCap`, target-free `ProjDigit` (0–5M CPT), random placebos, 4-token `[1,1,1,3]` & 500-item strict-donor format audits (Table 2, Tables 8C, 9C, 10C, 12E) |
 | `src/phi4_projdigit_and_math500.py` | Narrow-cone `BaseC` vs. uncentered `ProjDigit` on Phi-4-mini & MATH-500 Expected Mass (Table 2, Tables 9C, 12E, 14A) |
 | `src/fulltest_verification.py` | Full official GSM8K (`n=1,319`, batch 125) & scaled HotpotQA (`n=500`) verification (Tables 3C & 14B) |
+| `src/table1_fullsets_verification.py` | Full official evaluation split $2\times2$ verification for all 5 subsampled Table 1A rows: GSM8K (`n=1,319` $\times$3 models), HotpotQA (`n=7,405`), and TyDiQA-Ar (`n=921`) (Table 4B) |
 | `src/second_model_protective_mediation.py` | Protective $U_{\mathrm{const}}$ mediation on Llama-3.1 English words (`k=46`; Fig. 3b, Table 10C) |
 | `src/zett_hypernetwork_audit.py` | Pretrained Llama-3-8B ZeTT hypernetwork audit & 1-to-1 diagnostic (Table 11) |
 | `src/tydiqa_multilingual_audit.py` | Official TyDiQA-GoldP 2x2 masking & Expected Mass across Ar, Ru, Ko, Fi (Table 1A, Tables 6D & 14C) |

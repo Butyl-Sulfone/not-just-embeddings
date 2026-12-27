@@ -81,7 +81,7 @@
   "fig2": {
     "segmentation_matrix_rows": [
       {
-        "label": "Llama-3.1 (L3)",
+        "label": "Llama-3.1 (Llama-3)",
         "vals": [
           0.0,
           0.0,
@@ -93,7 +93,7 @@
         "holm_sig": false
       },
       {
-        "label": "Llama-3.2-3B (L3)",
+        "label": "Llama-3.2-3B (Llama-3)",
         "vals": [
           0.0,
           0.0,
@@ -105,7 +105,7 @@
         "holm_sig": false
       },
       {
-        "label": "DeepSeek-R1 (L3)",
+        "label": "DeepSeek-R1 (Llama-3)",
         "vals": [
           0.0,
           0.0,
@@ -153,7 +153,7 @@
         "holm_sig": false
       },
       {
-        "label": "Q2.5 & Mist. (1d)",
+        "label": "Qwen2.5 & Mistral (1-dig)",
         "vals": [
           100.0,
           100.0,
@@ -187,13 +187,13 @@
           "emph": false
         },
         {
-          "label": "Over-Ext.\n(3–4 Digits)",
+          "label": "Extra Digits\n(3–4 Extra)",
           "strict_pct": 0.2,
           "gate_pct": 10.2,
           "emph": true
         },
         {
-          "label": "Runaway\n(5+ Digits)",
+          "label": "Digit Loops\n(5+ Extra)",
           "strict_pct": 0.0,
           "gate_pct": 0.6,
           "emph": false
@@ -203,10 +203,10 @@
   },
   "fig3a_exposure": {
     "groups": [
-      "L3→Q\nGSM",
-      "Q→Mist\nGSM",
-      "Q→L3\nGSM",
-      "Q→L3\nZH"
+      "Llama→\nQwen\nGSM8K",
+      "Qwen→\nMistral\nGSM8K",
+      "Qwen→\nLlama\nGSM8K",
+      "Qwen→\nLlama\nMGSM-zh"
     ],
     "ridge": [
       35.6,

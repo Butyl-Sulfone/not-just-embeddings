@@ -46,11 +46,11 @@ Left-padded `bfloat16` batched decoding introduces small numerical drift (`0.4--
 | GSM8K-test zero-shot | 250 | `GSM8K-test[0:250]` (1.1k English words from disjoint `[250:550]`; 0% CPT overlap) | None | Table 1A, Table 7A, Sections 6–7 |
 | GSM8K-test held-out | 500 | `GSM8K-test[500:1000]` (disjoint from `[0:250]` and `[1000:1319]`) | None | Figure 2b, Table 7A |
 | GSM8K-test tail | 319 | `GSM8K-test[1000:1319]` (disjoint tail) | None | Table 7A–B |
-| Full official GSM8K | 1,319 | All official `GSM8K-test` items (`batch 125`) | None | Table 3C, Table 2 |
+| Full official GSM8K | 1,319 | All official `GSM8K-test` items (`batch 125` Llama-3.1 + `batch 64` 2x2 across Llama-3.1, OLMo-2, Phi-4-14B) | None | Table 3C, Table 4B, Table 2 |
 | SVAMP; MGSM; HumanEval | 1,000; 250; 164 | Full official test sets (SVAMP: 300 in Table 7A + 700 in Table 7B) | None | Table 1A, Tables 6, 7, 10C, 14A |
 | MBPP-257; MATH-500 | 257; 200 | Official sanitized MBPP test (`n=257`) & MATH-500 `[0:200]` | None | Table 1A, Table 2, Table 14A,C |
-| TyDiQA-GoldP (5 langs) | 250 / lang | Official dev splits (Ar, Ru, Ko, Fi, Te; disjoint Ar Wiki for prose CPT) | None | Table 1A, Tables 6D, 10C, 13B, 14C |
-| HotpotQA Chat QA | 150; 500 | Official distractor val (`[0:150]` & `[0:500]`; 0% FineWeb overlap) | None | Table 1A, Tables 2, 6D, 13B, 14B |
+| TyDiQA-GoldP (5 langs) | 250 / lang; 921 Ar | Official dev splits (250/lang Ar, Ru, Ko, Fi, Te + full 921 Arabic dev; disjoint Ar Wiki for prose CPT) | None | Table 1A, Table 4B, Tables 6D, 10C, 13B, 14C |
+| HotpotQA Chat QA | 150; 500; 7,405 | Official distractor val (`[0:150]`, `[0:500]`, & full `7,405`; 0% FineWeb overlap) | None | Table 1A, Table 4B, Tables 2, 6D, 13B, 14B |
 | Korean & Turkish probes | 60 each | Released `data/korean_qa_60.json` & `data/turkish_qa_60.json` (MIT) | None | Table 5, Appendices B.1 & C.1 |
 | Copying & 4-Script stems | 200 / 100 | Deterministic synthetic prompts (`seed=42`) | None | Table 1B, Fig. 1b, Fig. 2a, Table 6B–C |
 

@@ -57,3 +57,8 @@ All paired binary accuracy contrasts hold batch size, prompt wrapper, token cap,
 | Phase Transition Words 0.40: Rem-Uc vs. Unrot | 250 | 90--22 | +27.2 | [19.6, 34.8] | 5.97e-11 | Table 10D; 3-seed +34.4 pp; TgtKL 4.9x cut |
 | Higher E_in LR 10x + ProjDigit vs. 10x Raw (5M) | 250 | 33--8 | +10.0 | [5.2, 14.8] | 1.12e-04 | Table 13C; 57.2% vs. 47.2% |
 | Higher E_in LR 10x + ProjDigit vs. 1x ProjDigit (5M) | 250 | 43--14 | +11.6 | [6.0, 17.2] | 1.54e-04 | Table 13C; 57.2% vs. 45.6% |
+| Full Table 1A GSM8K (Llama-3.1): Native vs. Output | 1319 | 974--4 | +73.5 | [71.1, 75.9] | 2.98e-284 | Table 4B; 79.5% -> 5.9%; In--Out 932--10 |
+| Full Table 1A GSM8K (OLMo-2): Native vs. Output | 1319 | 1005--7 | +75.7 | [73.2, 78.0] | 9.69e-288 | Table 4B; 81.5% -> 5.8%; In--Out 707--15 |
+| Full Table 1A GSM8K (Phi-4-14B): Native vs. Output | 1319 | 1095--3 | +82.8 | [80.7, 84.8] | <1e-300 | Table 4B; 87.5% -> 4.7%; In--Out 1041--6 |
+| Full Table 1A HotpotQA (Llama-3.1): Native vs. Output | 7405 | 1811--107 | +23.0 | [21.9, 24.1] | <1e-300 | Table 4B; 61.8% -> 38.7%; Ent-5411 58.8% -> 30.2% |
+| Full Table 1A TyDiQA-Ar (Llama-3.1): Native vs. Output | 921 | 278--26 | +27.4 | [24.1, 30.7] | 2.00e-54 | Table 4B; EM 36.0% -> 8.7%; CF1 71.0% -> 41.2% |
