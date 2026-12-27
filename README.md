@@ -58,7 +58,7 @@ See [docs/ARTIFACTS_AND_LICENSES.md](docs/ARTIFACTS_AND_LICENSES.md) and [THIRD_
 | `src/phi4_projdigit_and_math500.py` | Narrow-cone `BaseC` vs. uncentered `ProjDigit` on Phi-4-mini & MATH-500 Expected Mass (Table 2, Tables 9C, 12E, 14A) |
 | `src/fulltest_verification.py` | Full official GSM8K (`n=1,319`, batch 125) & scaled HotpotQA (`n=500`) verification (Tables 3C & 14B) |
 | `src/second_model_protective_mediation.py` | Protective $U_{\mathrm{const}}$ mediation on Llama-3.1 English words (`k=46`; Fig. 3b, Table 10C) |
-| `src/zett_hypernetwork_audit.py` | Pretrained Llama-3-8B ZeTT hypernetwork audit & 1-to-1 `ProjDigit` (Table 2, Table 11) |
+| `src/zett_hypernetwork_audit.py` | Pretrained Llama-3-8B ZeTT hypernetwork audit & 1-to-1 diagnostic (Table 11) |
 | `src/tydiqa_multilingual_audit.py` | Official TyDiQA-GoldP 2x2 masking & Expected Mass across Ar, Ru, Ko, Fi (Table 1A, Tables 6D & 14C) |
 | `src/finnish_telugu_thai_audit.py` | Clean TyDiQA-Finnish, zero-mask Telugu negative control, MGSM-Thai non-numeric mask (Table 1A, Table 6D) |
 | `src/industrial_cpt_scaling.py` | 3-seed 5M/2M CPT replications, 25M 95%-web vs. math-heavy scaling, 100M 1B scaling (Fig. 4b, Table 13A) |
@@ -66,7 +66,7 @@ See [docs/ARTIFACTS_AND_LICENSES.md](docs/ARTIFACTS_AND_LICENSES.md) and [THIRD_
 | `src/extra_families_mbpp_and_latency.py` | Mistral-Nemo-12B & Qwen3-8B QA/Ar, executable MBPP-257, batched 96 GB GPU latency/VRAM (Table 1A, Tables 6D, 14C–D) |
 | `src/python_mediation_arabic_cpt_and_mistral_zett.py` | Python HumanEval $U_{\mathrm{const}}$ mediation, Finnish retention, Arabic Wikipedia prose CPT, Mistral-7B ZeTT (Fig. 3b, Fig. 4a, Tables 10C, 11, 13B, 14C) |
 | `src/frequency_controlled_exposure.py` | Native-tokenizer 2M prose control (`Nat.-Ctrl`) & 12.7x synthetic inventory exposure control (Table 13B–C) |
-| `src/higher_embed_lr_ablation.py` | Higher $E_{\mathrm{in}}$ learning-rate ablation (`5x`, `10x`, 2-stage warmup, `ProjDigit` + `10x` LR; Section 7.2, Table 13C) |
+| `src/higher_embed_lr_ablation.py` | Higher $E_{\mathrm{in}}$ learning-rate ablation (`5x`, `10x`, 2-stage warmup, `ProjDigit` + `10x` LR; Table 2, Section 7.2, Table 13C) |
 | `src/cosine_phase_transition.py` | Matched-regime 5-level cosine phase transition (Llama-3.1 numbers vs. words) & OLMo-2 `k=10` random control (Fig. 3c, Table 10C–D) |
 | `src/make_figures.py` & `src/make_fig1_svg.py` | Vector figure generators reproducing Figures 1–6 from `results/` |
 | `tests/smoke_test.py` | Fast CPU-only integrity, operator, and figure-generation smoke test |
