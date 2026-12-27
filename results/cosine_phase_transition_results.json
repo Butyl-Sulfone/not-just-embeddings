@@ -19209,7 +19209,7 @@
   },
   "olmo2_num_k10": {
     "model": "allenai/OLMo-2-1124-7B-Instruct",
-    "protocol": "exp_z16_olmo2_num_b50_exact_k10_match",
+    "protocol": "olmo2_num_b50_exact_k10_match",
     "k_rand": 10,
     "bs": 125,
     "seeds": [

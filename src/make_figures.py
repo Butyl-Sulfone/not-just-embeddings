@@ -405,7 +405,7 @@ def make_fig4_cpt_warmstart(out_dir: Path) -> None:
         plt.Line2D([0], [0], marker="s", ms=4.0, mfc="white", mec=C_TEAL, mew=1.05, lw=1.45, ls="--", color=C_TEAL, label="Raw OMP-16"),
     ]
     fig.legend(handles=leg_b, frameon=False, loc="upper center", bbox_to_anchor=(b_mid, 0.985), ncol=2, fontsize=6.8, handlelength=1.7, columnspacing=1.1)
-    fig.text(b_mid, 0.125, "Unique continual pretraining tokens (Llama-3.2-3B)", ha="center", va="top", fontsize=7.6, color=C_INK)
+    fig.text(b_mid, 0.125, r"Unique CPT tokens (Llama-3.2-3B, untied native $W_U$)", ha="center", va="top", fontsize=7.6, color=C_INK)
     fig.text(b_mid, 0.056, "(b) 25M Math Scaling: Collision Removal vs. Raw OMP-16", ha="center", va="top", fontsize=8.0, family="serif", fontweight="bold", color=C_INK)
 
     out_pdf = out_dir / "fig4_cpt_warmstart.pdf"

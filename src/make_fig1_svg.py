@@ -188,7 +188,7 @@ def build_fig1_svg(out_dir: Path = DEFAULT_OUT_DIR, svg_only: bool = False) -> N
   <text x="249" y="51" text-anchor="middle" class="mono" font-size="12.6" font-weight="700" fill="{C_NAVY}">516</text>
   <rect x="275" y="36.5" width="22" height="21" rx="2" fill="#FFFFFF" stroke="{C_RULE}" stroke-width="0.85"/>
   <path d="M 290 42.8 V 47.8 H 281.5 M 284.5 45 L 281.5 47.8 L 284.5 50.6" fill="none" stroke="{C_SUB}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="305" y="51" class="serif" font-size="12.8" font-weight="700" fill="{C_NAVY}">one token (84.8%)</text>
+  <text x="303" y="51" class="serif" font-size="11.4" font-weight="700" fill="{C_NAVY}">1 token (GSM8K 84.8%)</text>
 
   <!-- Row 2: Split (Editorial Deep Slate halted branch) -->
   <text x="14" y="80.5" class="serif" font-size="13.0" font-weight="700" fill="{C_SLATE}">Split</text>
@@ -380,7 +380,7 @@ def build_fig1_svg(out_dir: Path = DEFAULT_OUT_DIR, svg_only: bool = False) -> N
   <rect x="485" y="336" width="117" height="129" rx="2.5" fill="#FFFFFF" stroke="{C_TEAL}" stroke-width="1.15"/>
   <text x="543.5" y="356" text-anchor="middle" class="serif" font-size="12.6" font-weight="700" fill="{C_TEAL}">3. Feed Back</text>
   <line x1="495" y1="364" x2="592" y2="364" stroke="{C_GRID}" stroke-width="0.75"/>
-  <text x="543.5" y="398" text-anchor="middle" class="serif" font-size="11.6" fill="{C_SUB}">1-digit: 0% items</text>
+  <text x="543.5" y="398" text-anchor="middle" class="serif" font-size="11.8" fill="{C_SUB}">1-digit: 0% items</text>
   <rect x="491" y="418" width="105" height="26" rx="1.8" fill="{C_SKY}" stroke="{C_BLUE}" stroke-width="0.85"/>
   <text x="543.5" y="435" text-anchor="middle" class="serif" font-size="11.4" font-weight="700" fill="{C_NAVY}">3-digit: 68% items</text>
 
@@ -404,7 +404,7 @@ def build_fig1_svg(out_dir: Path = DEFAULT_OUT_DIR, svg_only: bool = False) -> N
     <text x="92" y="48" text-anchor="end" class="serif" font-size="10.4" font-weight="700" fill="{C_TEAL}">piece</text>
   </g>
   <text x="685" y="445" text-anchor="middle" class="serif" font-size="10.0" font-weight="700" fill="{C_NAVY}">Numbers / strong: harm</text>
-  <text x="685" y="458" text-anchor="middle" class="serif" font-size="10.0" font-weight="700" fill="{C_TEAL}">Weak words: fallback</text>
+  <text x="685" y="458" text-anchor="middle" class="serif" font-size="10.8" font-weight="700" fill="{C_TEAL}">Weak words: fallback</text>
 
   <line x1="751" y1="401" x2="765" y2="401" stroke="{C_TEAL}" stroke-width="1.25" marker-end="url(#arr-teal)"/>
 
@@ -417,7 +417,7 @@ def build_fig1_svg(out_dir: Path = DEFAULT_OUT_DIR, svg_only: bool = False) -> N
   <path d="M 780 382 C 798 411 824 422 880 424" fill="none" stroke="{C_NAVY}" stroke-width="1.8" stroke-dasharray="3.2,2" stroke-linecap="round"/>
   <text x="877" y="381" text-anchor="end" class="serif" font-size="10.6" font-weight="700" fill="{C_TEAL}">Piece</text>
   <text x="877" y="415" text-anchor="end" class="serif" font-size="10.6" font-weight="700" fill="{C_NAVY}">Random</text>
-  <text x="830" y="451" text-anchor="middle" class="serif" font-size="11.4" font-weight="700" fill="{C_TEAL}">&gt;10× larger drift</text>
+  <text x="830" y="451" text-anchor="middle" class="serif" font-size="11.8" font-weight="700" fill="{C_TEAL}">&gt;10× larger drift</text>
 
   <!-- Autoregressive Feedback Wire from Step t Stage Boundary to Step t+1 Feedback Stage -->
   <line x1="434" y1="399" x2="473" y2="399" stroke="{C_TEAL}" stroke-width="1.75" marker-end="url(#arr-teal)"/>
