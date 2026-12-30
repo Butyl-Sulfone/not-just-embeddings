@@ -260,14 +260,14 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     ax_b.text(1.0, 110.5, "Formal symbols", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_NAVY)
     ax_b.text(4.0, 110.5, "Natural language", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_TEAL_D)
     ax_b.text(
-        1.0, 96.5, "Phi-4-14B (.70): 5.2 → 90.1%", ha="center", va="center",
-        fontsize=5.2, fontweight="bold", color=C_NAVY,
-        bbox=dict(boxstyle="round,pad=0.22", facecolor=T_MINT, edgecolor=C_SKY_L, lw=0.50), zorder=5,
+        1.0, 96.5, "Full rot. Phi-4-14B (.70): 5.2→90.1%", ha="center", va="center",
+        fontsize=4.9, fontweight="bold", color=C_NAVY,
+        bbox=dict(boxstyle="round,pad=0.20", facecolor=T_MINT, edgecolor=C_SKY_L, lw=0.50), zorder=5,
     )
     ax_b.text(
-        4.0, 96.5, "Qwen2.5 ZH (.23): 67.6 → 2.5%", ha="center", va="center",
-        fontsize=5.2, fontweight="bold", color=C_TEAL_D,
-        bbox=dict(boxstyle="round,pad=0.22", facecolor=T_MIST, edgecolor=C_TEAL_L, lw=0.50), zorder=5,
+        4.0, 96.5, "Full rot. Qwen2.5 ZH (.23): 67.6→2.5%", ha="center", va="center",
+        fontsize=4.9, fontweight="bold", color=C_TEAL_D,
+        bbox=dict(boxstyle="round,pad=0.20", facecolor=T_MIST, edgecolor=C_TEAL_L, lw=0.50), zorder=5,
     )
     ax_b.set_xticks(xc)
     ax_b.set_xticklabels(cats, fontsize=5.35, linespacing=1.06)

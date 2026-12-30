@@ -337,7 +337,7 @@ def compute_all_contrasts() -> list[tuple[str, dict]]:
             ("Cross-Alg Mistral GSM8K: \\method{} vs.\\ Full-CPT", _p2c2_h("two_stage_s500_1100", "gsm8k"), _p2c2_h("unfrozen_cpt", "gsm8k")),
         ])
 
-    # Oral C1 & C2 causal decoupling and Layer-0 activation-mediation contrasts (n=250, Seed-0)
+    # Oral C1 & C2 causal decoupling and Layer-0 activation-intervention contrasts (n=250, Seed-0)
     oc = S["oral_c1c2"]
     for mk, mlbl in [("llama31", "Llama-3.1"), ("olmo2", "OLMo-2")]:
         if mk not in oc:
@@ -345,16 +345,16 @@ def compute_all_contrasts() -> list[tuple[str, dict]]:
         c1a = oc[mk].get("c1_collision_decoupling", {}).get("numbers_2x2", {}).get("cos_0.70", {})
         if "out_Udig_collided_shared" in c1a and "in_Udig_collided_raw" in c1a:
             pairs.extend([
-                (f"C1 {mlbl} 2$\\times$2: Out-$U_{{\\mathrm{{dig}}}}$ Collided vs.\\ In-$U_{{\\mathrm{{dig}}}}$ Raw", c1a["out_Udig_collided_shared"].get("hits_seed0"), c1a["in_Udig_collided_raw"].get("hits_seed0")),
-                (f"C1 {mlbl} 2$\\times$2: Out-$U_{{\\mathrm{{dig}}}}$ Collided vs.\\ In-$U_{{\\mathrm{{dig}}}}$ Zero-Coll", c1a["out_Udig_collided_shared"].get("hits_seed0"), c1a["in_Udig_zero_coll_rand"].get("hits_seed0")),
+                (f"C1 {mlbl} 2$\\times$2 Seed-0: Out-$U_{{\\mathrm{{dig}}}}$ vs.\\ In-$U_{{\\mathrm{{dig}}}}$ Raw", c1a["out_Udig_collided_shared"].get("hits_seed0"), c1a["in_Udig_collided_raw"].get("hits_seed0")),
+                (f"C1 {mlbl} 2$\\times$2 Seed-0: Out-$U_{{\\mathrm{{dig}}}}$ vs.\\ In-$U_{{\\mathrm{{dig}}}}$ Zero-Coll", c1a["out_Udig_collided_shared"].get("hits_seed0"), c1a["in_Udig_zero_coll_rand"].get("hits_seed0")),
             ])
         c2 = oc[mk].get("c2_layer0_mediation", {})
         if "L0_targetfree_proj" in c2 and "L0_random_proj_ctrl" in c2:
             if mk == "llama31":
-                pairs.append((f"C2 {mlbl} Layer-0 Hook: Target-Free $U_{{\\mathrm{{dig}}}}$ vs.\\ Rand-10", c2["L0_targetfree_proj"].get("hits_seed0"), c2["L0_random_proj_ctrl"].get("hits_seed0")))
-            pairs.append((f"C2 {mlbl} Layer-0 Hook: L0 Rotate vs.\\ L15 Rotate", c2["L0_rotate_delta_matched"].get("hits_seed0"), c2["Lmid_rotate_delta_matched"].get("hits_seed0")))
+                pairs.append((f"C2 {mlbl} L0 Hook Seed-0: Shield $U_{{\\mathrm{{dig}}}}$ vs.\\ Rand-10", c2["L0_targetfree_proj"].get("hits_seed0"), c2["L0_random_proj_ctrl"].get("hits_seed0")))
+            pairs.append((f"C2 {mlbl} L0 Hook Seed-0: L0 Rotate vs.\\ L15 Rotate", c2["L0_rotate_delta_matched"].get("hits_seed0"), c2["Lmid_rotate_delta_matched"].get("hits_seed0")))
 
-    # Oral C3 compute-matched Coarser-Merge LoRA-CE (3,000 steps ~25 min) vs LOOP-Align
+    # Oral C3 compute-extended Coarser-Merge LoRA-CE (3,000 steps, 18.4m train) vs LOOP-Align
     c3_arms = S["oral_c3"].get("coarser_two_stage", {})
     c3_key = next((k for k in ("lora_ce_compute_matched_3000", "lora_ce_fair", "lora_ce") if k in c3_arms), None)
     if c3_key is not None:
@@ -362,8 +362,8 @@ def compute_all_contrasts() -> list[tuple[str, dict]]:
         c3_g = c3_e.get("stage2_gsm8k", c3_e.get("gsm8k", {})).get("hits")
         c3_he = c3_e.get("stage2_extra", c3_e.get("extra", {})).get("humaneval", {}).get("hits")
         pairs.extend([
-            ("Coarser Compute-Matched GSM8K: \\method{} vs.\\ LoRA-CE 3k", _c("two_stage_s500_1100", "gsm8k"), c3_g),
-            ("Coarser Compute-Matched HumanEval: \\method{} vs.\\ LoRA-CE 3k", _c("two_stage_s500_1100", "humaneval"), c3_he),
+            ("Coarser Compute-Extended GSM8K: \\method{} vs.\\ LoRA-CE 3k", _c("two_stage_s500_1100", "gsm8k"), c3_g),
+            ("Coarser Compute-Extended HumanEval: \\method{} vs.\\ LoRA-CE 3k", _c("two_stage_s500_1100", "humaneval"), c3_he),
         ])
 
     for label, ha, hb in pairs:
@@ -468,7 +468,7 @@ def compute_macro_avg_contrasts() -> list[tuple[str, dict]]:
             ex = c3_e.get("stage2_extra", c3_e.get("extra", {}))
             return g.get("hits") if task == "gsm8k" else ex.get(task, {}).get("hits")
         specs.append((
-            "Coarser Compute-Matched 4-Task Macro-Avg: \\method{} vs.\\ LoRA-CE 3k",
+            "Coarser Compute-Extended 4-Task Macro-Avg: \\method{} vs.\\ LoRA-CE 3k",
             [(_c("two_stage_s500_1100", t), _c3_h(t)) for t in ("gsm8k", "hotpotqa", "mmlu", "humaneval")],
         ))
 
