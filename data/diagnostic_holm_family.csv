@@ -1,0 +1,38 @@
+contrast_id,description,n,wins,losses,delta_pp,raw_exact_p,holm_adjusted_p,manuscript_location
+D01,Llama-3.1 GSM8K: Native vs. Output Split,1319,974,4,+73.5,2.9782e-284,1.0424e-282,App. B.1
+D02,Phi-4-14B GSM8K: Native vs. Output Split,1319,1095,3,+82.8,0.0000e+00,0.0000e+00,App. B.1
+D03,Llama-3.1 MGSM-zh: Native vs. Output Split,250,141,1,+56.0,5.1299e-41,1.3338e-39,App. B.1
+D04,Llama-3.1 HotpotQA: Native vs. Output Split,7405,1811,107,+23.0,0.0000e+00,0.0000e+00,App. B.1
+D05,Phi-4-14B HotpotQA: Native vs. Output Split,150,41,3,+25.3,1.6183e-09,1.9420e-08,App. B.1
+D06,Llama-3.1 Korean QA: Native vs. Output Split,60,54,0,+90.0,1.1102e-16,2.0105e-15,App. B.1
+D07,"Llama-3.1 6-digit prefix [1,1,1,3] vs. [3,1,1,1]",200,200,0,+100.0,1.2446e-60,3.9827e-59,App. B.1
+D08,Llama-3.1 Held-Out 500: Gate vs. Restricted Output,500,150,11,+27.8,2.4549e-32,6.1372e-31,App. B.2
+D09,Phi-4-14B Refit: Gate vs. Restricted Output,250,86,5,+32.4,3.9826e-20,8.3636e-19,App. B.2
+D10,Llama-3.1 Prompt Set-1 GSM8K: Split vs. Control,319,130,13,+36.7,1.9040e-25,4.5697e-24,App. B.2
+D11,Llama-3.1 SVAMP Strict: Split vs. Zero-Shot,700,165,95,+10.0,1.6807e-05,1.5126e-04,App. B.2
+D12,Reverse GSM8K Locked: Mean vs. Ridge,250,79,7,+28.8,1.5201e-16,2.5841e-15,App. C.1
+D13,Reverse GSM8K Locked: Mean vs. OMP-16,250,58,9,+19.6,6.8115e-10,8.8549e-09,App. C.1
+D14,Reverse GSM8K Full: Norm Cap vs. Raw Ridge,250,79,2,+30.8,2.7479e-21,6.3202e-20,App. C.1
+D15,Forward MGSM-zh: OMP-16 Norm Cap vs. Raw,250,28,9,+7.6,2.5632e-03,1.0253e-02,App. C.1
+D16,"Full GSM8K 1,319: Digit Proj. vs. Raw OMP-16",1319,332,23,+23.4,2.4708e-71,8.4009e-70,App. C.2
+D17,Llama-3.1 Numeric-Only: Digit Proj. vs. OMP-16,250,59,1,+23.2,1.0582e-16,2.0105e-15,App. C.2
+D18,Llama-3.1 Joint Num+Words: Digit Proj. vs. OMP-16,250,51,1,+20.0,2.3537e-14,3.5305e-13,App. C.2
+D19,Phi-4-mini Numeric: BaseC vs. OMP-16,250,29,5,+9.6,3.8558e-05,3.0847e-04,App. C.2
+D20,Reverse GSM8K Swap: Mean vs. First-3-Step Ridge,250,75,5,+28.0,4.2529e-17,8.5057e-16,App. C.1
+D21,Llama-3.1 OMP-16 Seed-0: Rotated vs. Raw,250,78,2,+30.4,5.3618e-21,1.1796e-19,App. C.2
+D22,Phi-4-14B Cos 0.70 Seed-0: Rotated vs. Raw,250,214,2,+84.8,4.4510e-61,1.4688e-59,App. C.2
+D23,Phi-4-mini Mean Seed-0: Rotated vs. Raw,250,182,0,+72.8,3.2627e-55,1.0114e-53,App. C.2
+D24,Llama-3.1 Numbers: Remove U_dig vs. Raw,250,163,4,+63.6,3.4247e-43,9.2466e-42,App. C.3
+D25,OLMo-2 Numbers: Remove U_dig vs. Raw,250,177,0,+70.8,1.0440e-53,3.1321e-52,App. C.3
+D26,Qwen2.5 Chinese: Remove U_c vs. Raw,250,1,168,-66.8,4.5437e-49,1.3177e-47,App. C.3
+D27,Llama-3.1 English Words: Remove U_c vs. Raw,250,4,47,-17.2,2.4163e-10,3.3828e-09,App. C.3
+D28,Llama-3.1 Numbers Mean: Rotated vs. Raw,250,36,3,+13.2,3.6089e-08,3.9698e-07,App. C.2
+D29,Qwen2.5 Chinese Seed-0: Rotated vs. Raw,250,1,165,-65.6,3.5708e-48,9.9983e-47,App. C.2
+D30,Llama-3.2 0.5M CPT: Rotated vs. Raw,250,76,8,+27.2,5.0214e-15,8.0342e-14,App. C.4
+D31,Phi-4-mini 5M CPT: Rotated vs. Raw,250,20,6,+5.6,9.3553e-03,1.8711e-02,App. C.4
+D32,Llama-3.2 Mixed 5M CPT: Uniform vs. Raw,250,51,15,+14.4,1.0096e-05,1.0096e-04,App. C.4
+D33,Llama-3.2 5M CPT: Digit Proj. vs. Raw OMP-16,250,31,14,+6.8,1.6094e-02,1.8711e-02,App. C.4
+D34,Phi-4-mini 0.5M CPT: BaseC vs. Raw OMP-16,250,28,9,+7.6,2.5632e-03,1.0253e-02,App. C.4
+D35,HumanEval 3k Retention: Exp. Mass vs. Top-1,164,29,7,+13.4,3.1255e-04,1.6479e-03,App. C.5
+D36,MATH-500 1.1k Retention: Exp. Mass vs. Top-1,200,19,1,+9.0,4.0054e-05,3.0847e-04,App. C.5
+D37,HotpotQA 3k Retention: Exp. Mass vs. Strict,500,16,1,+3.0,2.7466e-04,1.6479e-03,App. C.5

@@ -188,7 +188,7 @@ def build_fig1_svg(out_dir: Path = DEFAULT_OUT_DIR, svg_only: bool = False) -> N
   <text x="249" y="51" text-anchor="middle" class="mono" font-size="12.6" font-weight="700" fill="{C_NAVY}">516</text>
   <rect x="275" y="36.5" width="22" height="21" rx="2" fill="#FFFFFF" stroke="{C_RULE}" stroke-width="0.85"/>
   <path d="M 290 42.8 V 47.8 H 281.5 M 284.5 45 L 281.5 47.8 L 284.5 50.6" fill="none" stroke="{C_SUB}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="303" y="51" class="serif" font-size="11.4" font-weight="700" fill="{C_NAVY}">1 token (GSM8K 84.8%)</text>
+  <text x="303" y="51" class="serif" font-size="11.4" font-weight="700" fill="{C_NAVY}">1 token (84.8%, n=250)</text>
 
   <!-- Row 2: Split (Editorial Deep Slate halted branch) -->
   <text x="14" y="80.5" class="serif" font-size="13.0" font-weight="700" fill="{C_SLATE}">Split</text>

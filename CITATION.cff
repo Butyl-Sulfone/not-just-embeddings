@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this codebase, diagnostic probes, or analysis artifacts in your research, please cite our paper."
 type: software
-title: "Not Just Embeddings: How Tokenizer Transplantation Breaks Autoregressive Generation"
-version: "1.0.0"
-date-released: "2026-12-27"
+title: "Not Just Embeddings: Diagnosing and Repairing Autoregressive Tokenizer-Swap Failures"
+version: "2.0.0"
+date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/Butyl-Sulfone/not-just-embeddings"
 keywords:
@@ -17,8 +17,8 @@ authors:
     alias: "Butyl-Sulfone"
 preferred-citation:
   type: article
-  title: "Not Just Embeddings: How Tokenizer Transplantation Breaks Autoregressive Generation"
-  year: 2026
+  title: "Not Just Embeddings: Diagnosing and Repairing Autoregressive Tokenizer-Swap Failures"
+  year: 2027
   authors:
     - name: "Not Just Embeddings Authors"
       alias: "Butyl-Sulfone"

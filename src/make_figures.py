@@ -220,8 +220,8 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     ax_a.bar(xg - 0.5 * bw, f3a["random"], bw, color=C_FOG, edgecolor=C_FRAME, lw=0.38, label="Random", zorder=3)
     ax_a.bar(xg + 0.5 * bw, f3a["focus"], bw, color=C_TEAL, edgecolor=C_FRAME, lw=0.38, label="FOCUS", zorder=3)
     ax_a.bar(xg + 1.5 * bw, f3a["mean"], bw, color=C_NAVY, edgecolor=C_FRAME, lw=0.38, label="Mean", zorder=3)
-    ax_a.text(0.48, 102.5, "0% exposed", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_SLATE_D)
-    ax_a.text(2.52, 102.5, "45–68% exposed", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_NAVY)
+    ax_a.text(0.48, 102.5, "<0.03% tok. emit", ha="center", va="center", fontsize=5.8, fontweight="bold", color=C_SLATE_D)
+    ax_a.text(2.52, 102.5, "45–68% seq. exp.", ha="center", va="center", fontsize=5.8, fontweight="bold", color=C_NAVY)
     ax_a.text(0.0, 38.2, "35.6", ha="center", va="bottom", fontsize=5.8, color=C_SUB)
     ax_a.text(1.0, 84.5, "82.0", ha="center", va="bottom", fontsize=5.8, color=C_SUB)
     for idx in (2, 3):
@@ -257,12 +257,22 @@ def make_fig3_real_transplant(out_dir: Path) -> None:
     ax_b.bar(xc - 0.5 * bw_b, keep_vals, bw_b, yerr=keep_sd, capsize=0.9, error_kw=ek, color=C_FOG, edgecolor=C_FRAME, lw=0.38, label=r"Keep $U_{\mathrm{c}}$", zorder=3)
     ax_b.bar(xc + 0.5 * bw_b, rot_vals, bw_b, yerr=rot_sd, capsize=0.9, error_kw=ek, color=C_TEAL, edgecolor=C_FRAME, lw=0.38, label="Rotated", zorder=3)
     ax_b.bar(xc + 1.5 * bw_b, rem_vals, bw_b, yerr=rem_sd, capsize=0.9, error_kw=ek, color=C_NAVY, edgecolor=C_FRAME, lw=0.38, label=r"Remove $U_{\mathrm{c}}$", zorder=3)
-    ax_b.text(1.0, 102.5, "Formal symbols", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_NAVY)
-    ax_b.text(4.0, 102.5, "Natural language", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_TEAL_D)
+    ax_b.text(1.0, 110.5, "Formal symbols", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_NAVY)
+    ax_b.text(4.0, 110.5, "Natural language", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_TEAL_D)
+    ax_b.text(
+        1.0, 96.5, "Phi-4-14B (.70): 5.2 → 90.1%", ha="center", va="center",
+        fontsize=5.2, fontweight="bold", color=C_NAVY,
+        bbox=dict(boxstyle="round,pad=0.22", facecolor=T_MINT, edgecolor=C_SKY_L, lw=0.50), zorder=5,
+    )
+    ax_b.text(
+        4.0, 96.5, "Qwen2.5 ZH (.23): 67.6 → 2.5%", ha="center", va="center",
+        fontsize=5.2, fontweight="bold", color=C_TEAL_D,
+        bbox=dict(boxstyle="round,pad=0.22", facecolor=T_MIST, edgecolor=C_TEAL_L, lw=0.50), zorder=5,
+    )
     ax_b.set_xticks(xc)
     ax_b.set_xticklabels(cats, fontsize=5.35, linespacing=1.06)
     ax_b.set_xlim(-0.58, 5.58)
-    ax_b.set_ylim(0, 111)
+    ax_b.set_ylim(0, 118)
     ax_b.set_yticks([0, 25, 50, 75, 100])
     ax_b.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.22), ncol=4, fontsize=5.35, handlelength=0.72, handletextpad=0.18, columnspacing=0.30)
     pos_b = ax_b.get_position()
